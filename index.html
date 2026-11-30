@@ -8,7 +8,7 @@
 body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:5px}
 h3{font-size:15px;margin:5px 0}
 .wrap{overflow-x:auto;border:1px solid #999}
-table{border-collapse:collapse;width:2000px;table-layout:fixed;font-size:12px}
+table{border-collapse:collapse;width:2100px;table-layout:fixed;font-size:12px}
 th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap}
 td{border:1px solid #ccc;padding:0;height:28px}
 input{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent;user-select:text;-webkit-user-select:text}
@@ -17,20 +17,21 @@ input.auto{background:#f9f9f9}
 input.mat{background:#fff8c5;font-weight:bold}
 button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
 .blue{background:#007bff} .green{background:#28a745} .orange{background:#ff9800}
-tr.selected td:nth-child(n+5){outline:2px solid #007bff;outline-offset:-2px}
-tr.selected td:nth-child(n+5) input{background:#dbeeff !important}
-tr.copied td:nth-child(n+5) input{background:#ffcccc !important}
-tr.copied td:nth-child(n+5){background:#ffcccc}
+/* Sekarang Material ada di kolom ke-6, jadi biru/merah mulai dari kolom ke-6 */
+tr.selected td:nth-child(n+6){outline:2px solid #007bff;outline-offset:-2px}
+tr.selected td:nth-child(n+6) input{background:#dbeeff !important}
+tr.copied td:nth-child(n+6) input{background:#ffcccc !important}
+tr.copied td:nth-child(n+6){background:#ffcccc}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
-/* HEADER BARU */
 .header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px}
 .header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
 .header-text h1{font-size:18px;margin:0;color:#003399;letter-spacing:0.5px}
 .header-text p{font-size:12px;margin:2px 0 0;color:#555}
+.btn-del{width:100%;height:28px;margin:0;padding:0;background:#ff4444;color:#fff;border:none;border-radius:0;font-size:14px;cursor:pointer}
+.btn-del:active{background:#cc0000}
 </style>
 </head>
 <body>
-<!-- HEADER PT + LOGO -->
 <div class="header">
   <img src="logo.png" alt="Diamond Logo">
   <div class="header-text">
@@ -43,40 +44,45 @@ tr.copied td:nth-child(n+5){background:#ffcccc}
 <div class="wrap">
 <table id="prTable">
 <colgroup>
-<col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px">
+<col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px">
 <col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px">
 <col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px">
 <col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px">
 <col style="width:80px"><col style="width:40px"><col style="width:60px">
 </colgroup>
 <tr>
-<th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
+<th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
 </tr>
 <tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
 <td><input readonly></td><td><input value="10" readonly></td><td><input readonly></td><td><input readonly></td>
 <td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
 <td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
 <tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
 <td><input readonly></td><td><input value="20" readonly></td><td><input readonly></td><td><input readonly></td>
 <td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
 <td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
 <tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
 <td><input readonly></td><td><input value="30" readonly></td><td><input readonly></td><td><input readonly></td>
 <td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
 <td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
 <tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
 <td><input readonly></td><td><input value="40" readonly></td><td><input readonly></td><td><input readonly></td>
 <td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
 <td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
 <tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
 <td><input readonly></td><td><input value="50" readonly></td><td><input readonly></td><td><input readonly></td>
 <td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
@@ -89,7 +95,8 @@ tr.copied td:nth-child(n+5){background:#ffcccc}
 - <b>Klik tahan di Material + geser ke bawah</b> = pilih, lepas = langsung ke-copy + jadi <b>MERAH</b><br>
 - Yang ke-copy: <b>Material ke depan aja</b>, Sta / Item / A / I gak ikut<br>
 - <b>Klik 2x di kolom Material</b> = copy 1 baris<br>
-- <b>Klik 1x</b> = tetep bisa ngetik biasa
+- <b>Klik 1x</b> = tetep bisa ngetik biasa<br>
+- <b>Pencet 🗑️ di depan</b> = hapus baris itu aja, nomor Item otomatis ngurut lagi
 </div>
 <button class="orange" onclick="addRows(10)">+ Tambah 10 Baris</button>
 <button class="orange" onclick="addRows(100)">+ Tambah 100 Baris</button>
@@ -120,6 +127,22 @@ function isi(el){
     if(tr===rows[rows.length-1]){addRows(1);}
   } else {
     del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value='';
+  }
+  updateJml();
+}
+function hapus(btn){
+  var tr=btn.parentNode.parentNode;
+  var inputs=tr.querySelectorAll('input');
+  var mat = inputs[4] ? inputs[4].value : '';
+  var item = inputs[1] ? inputs[1].value : '';
+  if(mat.trim()!==''){
+    if(!confirm('Hapus Item '+item+' - '+mat+' ?')) return;
+  }
+  tr.remove();
+  var rows=document.querySelectorAll('#prTable tr');
+  for(var i=1;i<rows.length;i++){
+    var inp=rows[i].querySelectorAll('input');
+    if(inp[1]) inp[1].value = i*10;
   }
   updateJml();
 }
@@ -194,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var table=document.getElementById('prTable');
   table.addEventListener('mousedown', function(e){
     var td=e.target.closest('td');
-    if(!td || td.cellIndex!==4) return;
+    if(!td || td.cellIndex!==5) return;
     var tr=td.parentNode;
     if(!tr || tr.rowIndex===0) return;
     isDragging=true; didDrag=false;
@@ -203,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function(){
   table.addEventListener('mousemove', function(e){
     if(!isDragging) return;
     var td=e.target.closest('td');
-    if(!td || td.cellIndex!==4) return;
+    if(!td || td.cellIndex!==5) return;
     var tr=td.parentNode;
     if(!tr || tr.rowIndex===0) return;
     if(tr.rowIndex!==startRow){
@@ -224,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   table.addEventListener('dblclick', function(e){
     var td=e.target.closest('td');
-    if(!td || td.cellIndex!==4) return;
+    if(!td || td.cellIndex!==5) return;
     var tr=td.parentNode;
     if(!tr || tr.rowIndex===0) return;
     window.getSelection().removeAllRanges();
