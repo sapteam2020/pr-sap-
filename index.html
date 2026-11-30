@@ -11,12 +11,16 @@ h3{font-size:15px;margin:5px 0}
 table{border-collapse:collapse;width:2000px;table-layout:fixed;font-size:12px}
 th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap}
 td{border:1px solid #ccc;padding:0;height:28px}
-input{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent}
+input{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent;user-select:text;-webkit-user-select:text}
 input:focus{background:#ffffcc}
 input.auto{background:#f9f9f9}
 input.mat{background:#fff8c5;font-weight:bold}
 button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
 .blue{background:#007bff} .green{background:#28a745} .orange{background:#ff9800}
+/* YANG DIBENERIN: biru-nya CUMA dari Material (kolom ke-5) ke depan, Sta/Item/A/I gak ikut biru */
+tr.selected td:nth-child(n+5){outline:2px solid #007bff;outline-offset:-2px}
+tr.selected td:nth-child(n+5) input{background:#dbeeff !important}
+.tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -65,6 +69,13 @@ button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;wi
 </tr>
 </table>
 </div>
+<div class="tip">
+<b>Copy pake kursor dari kolom Material:</b><br>
+- <b>Klik tahan di kolom Material + geser ke bawah</b> = pilih banyak baris, lepas = langsung ke-copy<br>
+- Yang ke-copy: <b>Material ke depan aja (sampe POrg)</b>, Sta / Item / A / I <b>gak ikut</b><br>
+- <b>Klik 2x di kolom Material</b> = copy 1 baris<br>
+- <b>Klik 1x</b> = tetep bisa ngetik biasa
+</div>
 <button class="orange" onclick="addRows(10)">+ Tambah 10 Baris</button>
 <button class="orange" onclick="addRows(100)">+ Tambah 100 Baris</button>
 <button class="green" onclick="copySAP()">COPY BUAT SAP - MULAI DARI MATERIAL</button>
@@ -72,6 +83,7 @@ button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;wi
 <p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
 <p id="jml" style="text-align:center;font-size:12px;color:#666">Total baris: 5</p>
 <script>
+var isDragging=false, startRow=null, lastRow=null, didDrag=false;
 function getDel(){
   var d=new Date(); d.setMonth(d.getMonth()+2);
   var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd;
@@ -87,7 +99,6 @@ function isi(el){
   var po=tr.querySelector('.porg');
   if(el.value.trim().length>0){
     del.value=getDel(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG';
-    // Kalau ini baris terakhir dan udah diisi, otomatis tambah 1 baris baru
     var table=document.getElementById('prTable');
     var rows=table.querySelectorAll('tr');
     if(tr===rows[rows.length-1]){addRows(1);}
@@ -103,11 +114,11 @@ function addRows(n){
     var last=rows[rows.length-1];
     var clone=last.cloneNode(true);
     var inputs=clone.querySelectorAll('input');
-    // Item = baris terakhir + 10
     var lastItem=parseInt(last.querySelectorAll('input')[1].value)||0;
     for(var i=0;i<inputs.length;i++){inputs[i].value='';}
     inputs[1].value=lastItem+10;
     inputs[4].setAttribute('oninput','isi(this)');
+    clone.classList.remove('selected');
     table.appendChild(clone);
   }
   updateJml();
@@ -115,6 +126,35 @@ function addRows(n){
 function updateJml(){
   var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
   document.getElementById('jml').innerText='Total baris: '+rows+' - Bisa sampai ratusan, pencet Tambah 100 Baris kalau kurang';
+}
+// Copy MULAI DARI MATERIAL (index 4), Sta/Item/A/I (0-3) TIDAK ikut
+function getRowText(tr){
+  var inputs=tr.querySelectorAll('input');
+  var vals=[];
+  for(var j=4;j<inputs.length;j++){vals.push(inputs[j].value);}
+  return vals.join('\t');
+}
+function clearSelect(){
+  document.querySelectorAll('#prTable tr.selected').forEach(function(r){r.classList.remove('selected');});
+}
+function selectRange(a,b){
+  var rows=document.querySelectorAll('#prTable tr');
+  var s=Math.min(a,b), e=Math.max(a,b);
+  clearSelect();
+  for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); }
+}
+function copySelected(){
+  var sel=document.querySelectorAll('#prTable tr.selected');
+  var lines=[];
+  sel.forEach(function(tr){
+    var inputs=tr.querySelectorAll('input');
+    if(inputs[4] && inputs[4].value.trim()!==''){lines.push(getRowText(tr));}
+  });
+  if(lines.length==0) return false;
+  navigator.clipboard.writeText(lines.join('\n')).then(function(){
+    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris dari Material ke depan! Sta/Item gak ikut. Paste di SAP Ctrl+V';
+  });
+  return true;
 }
 function copySAP(){
   var rows=document.querySelectorAll('#prTable tr');
@@ -130,6 +170,63 @@ function copySAP(){
     document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris! Klik kolom Material di SAP lalu Ctrl+V';
   });
 }
+document.addEventListener('DOMContentLoaded', function(){
+  var table=document.getElementById('prTable');
+  table.addEventListener('mousedown', function(e){
+    var td=e.target.closest('td');
+    if(!td || td.cellIndex!==4) return;
+    var tr=td.parentNode;
+    if(!tr || tr.rowIndex===0) return;
+    isDragging=true; didDrag=false;
+    startRow=tr.rowIndex; lastRow=startRow;
+  });
+  table.addEventListener('mousemove', function(e){
+    if(!isDragging) return;
+    var td=e.target.closest('td');
+    if(!td || td.cellIndex!==4) return;
+    var tr=td.parentNode;
+    if(!tr || tr.rowIndex===0) return;
+    if(tr.rowIndex!==startRow){
+      didDrag=true;
+      if(document.activeElement) document.activeElement.blur();
+      window.getSelection().removeAllRanges();
+      e.preventDefault();
+    }
+    lastRow=tr.rowIndex;
+    selectRange(startRow, lastRow);
+  });
+  document.addEventListener('mouseup', function(){
+    if(isDragging){
+      isDragging=false;
+      if(!didDrag){ clearSelect(); }
+      else { copySelected(); }
+    }
+  });
+  table.addEventListener('dblclick', function(e){
+    var td=e.target.closest('td');
+    if(!td || td.cellIndex!==4) return;
+    var tr=td.parentNode;
+    if(!tr || tr.rowIndex===0) return;
+    window.getSelection().removeAllRanges();
+    clearSelect();
+    tr.classList.add('selected');
+    copySelected();
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='c'){
+      var sel=document.querySelectorAll('#prTable tr.selected');
+      if(sel.length>0){
+        e.preventDefault();
+        e.stopPropagation();
+        window.getSelection().removeAllRanges();
+        copySelected();
+      }
+    }
+  }, true);
+  document.addEventListener('mousedown', function(e){
+    if(!e.target.closest('#prTable')){ clearSelect(); }
+  });
+});
 </script>
 </body>
 </html>
