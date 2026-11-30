@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PR SAP ME51N</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:5px}
+h3{font-size:15px;margin:5px 0}
+.wrap{overflow-x:auto;border:1px solid #999}
+table{border-collapse:collapse;width:2000px;table-layout:fixed;font-size:12px}
+th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap}
+td{border:1px solid #ccc;padding:0;height:28px}
+input{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent}
+input:focus{background:#ffffcc}
+input.auto{background:#f9f9f9}
+input.mat{background:#fff8c5;font-weight:bold}
+button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
+.blue{background:#007bff} .green{background:#28a745} .orange{background:#ff9800}
+</style>
+</head>
+<body>
+<h3>Create Purchase Requisition</h3>
+<div class="wrap">
+<table id="prTable">
+<colgroup>
+<col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px">
+<col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px">
+<col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px">
+<col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px">
+<col style="width:80px"><col style="width:40px"><col style="width:60px">
+</colgroup>
+<tr>
+<th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
+</tr>
+<tr>
+<td><input readonly></td><td><input value="10" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><input readonly></td><td><input value="20" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><input readonly></td><td><input value="30" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><input readonly></td><td><input value="40" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><input readonly></td><td><input value="50" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+</table>
+</div>
+<button class="orange" onclick="addRows(10)">+ Tambah 10 Baris</button>
+<button class="orange" onclick="addRows(100)">+ Tambah 100 Baris</button>
+<button class="green" onclick="copySAP()">COPY BUAT SAP - MULAI DARI MATERIAL</button>
+<button class="blue" onclick="location.reload()">Refresh / Kosongin Lagi</button>
+<p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
+<p id="jml" style="text-align:center;font-size:12px;color:#666">Total baris: 5</p>
+<script>
+function getDel(){
+  var d=new Date(); d.setMonth(d.getMonth()+2);
+  var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd;
+  var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm;
+  return dd+'.'+mm+'.'+d.getFullYear();
+}
+function isi(el){
+  var tr=el.parentNode.parentNode;
+  var del=tr.querySelector('.deldate');
+  var pl=tr.querySelector('.plant');
+  var sl=tr.querySelector('.storloc');
+  var rq=tr.querySelector('.req');
+  var po=tr.querySelector('.porg');
+  if(el.value.trim().length>0){
+    del.value=getDel(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG';
+    // Kalau ini baris terakhir dan udah diisi, otomatis tambah 1 baris baru
+    var table=document.getElementById('prTable');
+    var rows=table.querySelectorAll('tr');
+    if(tr===rows[rows.length-1]){addRows(1);}
+  } else {
+    del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value='';
+  }
+  updateJml();
+}
+function addRows(n){
+  var table=document.getElementById('prTable');
+  for(var k=0;k<n;k++){
+    var rows=table.querySelectorAll('tr');
+    var last=rows[rows.length-1];
+    var clone=last.cloneNode(true);
+    var inputs=clone.querySelectorAll('input');
+    // Item = baris terakhir + 10
+    var lastItem=parseInt(last.querySelectorAll('input')[1].value)||0;
+    for(var i=0;i<inputs.length;i++){inputs[i].value='';}
+    inputs[1].value=lastItem+10;
+    inputs[4].setAttribute('oninput','isi(this)');
+    table.appendChild(clone);
+  }
+  updateJml();
+}
+function updateJml(){
+  var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
+  document.getElementById('jml').innerText='Total baris: '+rows+' - Bisa sampai ratusan, pencet Tambah 100 Baris kalau kurang';
+}
+function copySAP(){
+  var rows=document.querySelectorAll('#prTable tr');
+  var lines=[];
+  for(var i=1;i<rows.length;i++){
+    var inputs=rows[i].querySelectorAll('input');
+    var vals=[];
+    for(var j=4;j<inputs.length;j++){vals.push(inputs[j].value);}
+    if(inputs[4].value.trim()!==''){lines.push(vals.join('\t'));}
+  }
+  if(lines.length==0){alert('Isi Material dulu di kolom Material');return;}
+  navigator.clipboard.writeText(lines.join('\n')).then(function(){
+    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris! Klik kolom Material di SAP lalu Ctrl+V';
+  });
+}
+</script>
+</body>
+</html>
