@@ -17,13 +17,28 @@ input.auto{background:#f9f9f9}
 input.mat{background:#fff8c5;font-weight:bold}
 button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
 .blue{background:#007bff} .green{background:#28a745} .orange{background:#ff9800}
-/* YANG DIBENERIN: biru-nya CUMA dari Material (kolom ke-5) ke depan, Sta/Item/A/I gak ikut biru */
 tr.selected td:nth-child(n+5){outline:2px solid #007bff;outline-offset:-2px}
 tr.selected td:nth-child(n+5) input{background:#dbeeff !important}
+tr.copied td:nth-child(n+5) input{background:#ffcccc !important}
+tr.copied td:nth-child(n+5){background:#ffcccc}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
+/* HEADER BARU */
+.header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px}
+.header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
+.header-text h1{font-size:18px;margin:0;color:#003399;letter-spacing:0.5px}
+.header-text p{font-size:12px;margin:2px 0 0;color:#555}
 </style>
 </head>
 <body>
+<!-- HEADER PT + LOGO -->
+<div class="header">
+  <img src="logo.png" alt="Diamond Logo">
+  <div class="header-text">
+    <h1>PT DIAMOND COLD STORAGE</h1>
+    <p>Create Purchase Requisition - ME51N | HLM-ENG</p>
+  </div>
+</div>
+
 <h3>Create Purchase Requisition</h3>
 <div class="wrap">
 <table id="prTable">
@@ -71,8 +86,8 @@ tr.selected td:nth-child(n+5) input{background:#dbeeff !important}
 </div>
 <div class="tip">
 <b>Copy pake kursor dari kolom Material:</b><br>
-- <b>Klik tahan di kolom Material + geser ke bawah</b> = pilih banyak baris, lepas = langsung ke-copy<br>
-- Yang ke-copy: <b>Material ke depan aja (sampe POrg)</b>, Sta / Item / A / I <b>gak ikut</b><br>
+- <b>Klik tahan di Material + geser ke bawah</b> = pilih, lepas = langsung ke-copy + jadi <b>MERAH</b><br>
+- Yang ke-copy: <b>Material ke depan aja</b>, Sta / Item / A / I gak ikut<br>
 - <b>Klik 2x di kolom Material</b> = copy 1 baris<br>
 - <b>Klik 1x</b> = tetep bisa ngetik biasa
 </div>
@@ -92,6 +107,7 @@ function getDel(){
 }
 function isi(el){
   var tr=el.parentNode.parentNode;
+  tr.classList.remove('copied');
   var del=tr.querySelector('.deldate');
   var pl=tr.querySelector('.plant');
   var sl=tr.querySelector('.storloc');
@@ -119,6 +135,7 @@ function addRows(n){
     inputs[1].value=lastItem+10;
     inputs[4].setAttribute('oninput','isi(this)');
     clone.classList.remove('selected');
+    clone.classList.remove('copied');
     table.appendChild(clone);
   }
   updateJml();
@@ -127,7 +144,6 @@ function updateJml(){
   var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
   document.getElementById('jml').innerText='Total baris: '+rows+' - Bisa sampai ratusan, pencet Tambah 100 Baris kalau kurang';
 }
-// Copy MULAI DARI MATERIAL (index 4), Sta/Item/A/I (0-3) TIDAK ikut
 function getRowText(tr){
   var inputs=tr.querySelectorAll('input');
   var vals=[];
@@ -146,28 +162,32 @@ function selectRange(a,b){
 function copySelected(){
   var sel=document.querySelectorAll('#prTable tr.selected');
   var lines=[];
+  var copiedRows=[];
   sel.forEach(function(tr){
     var inputs=tr.querySelectorAll('input');
-    if(inputs[4] && inputs[4].value.trim()!==''){lines.push(getRowText(tr));}
+    if(inputs[4] && inputs[4].value.trim()!==''){lines.push(getRowText(tr)); copiedRows.push(tr);}
   });
   if(lines.length==0) return false;
   navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris dari Material ke depan! Sta/Item gak ikut. Paste di SAP Ctrl+V';
+    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris dari Material ke depan! Udah jadi MERAH.';
+    copiedRows.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
   });
   return true;
 }
 function copySAP(){
   var rows=document.querySelectorAll('#prTable tr');
   var lines=[];
+  var copiedRows=[];
   for(var i=1;i<rows.length;i++){
     var inputs=rows[i].querySelectorAll('input');
     var vals=[];
     for(var j=4;j<inputs.length;j++){vals.push(inputs[j].value);}
-    if(inputs[4].value.trim()!==''){lines.push(vals.join('\t'));}
+    if(inputs[4].value.trim()!==''){lines.push(vals.join('\t')); copiedRows.push(rows[i]);}
   }
   if(lines.length==0){alert('Isi Material dulu di kolom Material');return;}
   navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris! Klik kolom Material di SAP lalu Ctrl+V';
+    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris! Udah jadi MERAH semua.';
+    copiedRows.forEach(function(tr){ tr.classList.add('copied'); });
   });
 }
 document.addEventListener('DOMContentLoaded', function(){
