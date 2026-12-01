@@ -7,7 +7,6 @@
 <style>
 body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:5px;padding-bottom:120px}
 h3{font-size:15px;margin:5px 0}
-/* TABEL BISA DI-SCROLL, HEADER-NYA NEMPEL */
 .wrap{overflow:auto;border:1px solid #999;max-height:55vh}
 table{border-collapse:collapse;width:2100px;table-layout:fixed;font-size:12px}
 th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap;position:sticky;top:0;z-index:10}
@@ -42,7 +41,6 @@ tr.dup td.item-col input{background:#eee !important}
 td.item-col{user-select:none;-webkit-user-select:none;background:#eee}
 td.item-col input{user-select:none !important;-webkit-user-select:none !important;pointer-events:none;color:#555;background:#eee}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
-/* HEADER ATAS + TOMBOL PR/IW32 JUGA NEMPEL, GAK IKUT KE-SCROLL */
 .header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px;position:sticky;top:0;z-index:100;background:#fff}
 .header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
 .header-text h1{font-size:18px;margin:0;color:#003399}
@@ -84,13 +82,10 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
     <p id="subTitle">Create Purchase Requisition - ME51N | HLM-ENG</p>
   </div>
 </div>
-
 <div class="mode-bar">
   <button id="btnPR" class="active" onclick="setMode('PR')">📝 PR - ME51N</button>
   <button id="btnIW32" onclick="setMode('IW32')">🔧 INPUT MATERIAL - IW32</button>
 </div>
-
-<!-- ================= PR - ME51N ================= -->
 <div id="sectionPR">
 <h3>Create Purchase Requisition - ME51N</h3>
 <div class="wrap">
@@ -104,20 +99,15 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 </table>
 </div>
 <div class="tip">
-<b>CARA PAKAI BLOCK 10 + DOUBLE:</b><br>
-- Tiap <b>10 baris = 1 BLOCK</b>. Ada garis biru tebal tiap 10 baris<br>
-- Kalau ada <b>Material yang sama 2x</b>, barisnya langsung jadi <b>KUNING</b> + tombol block-nya jadi <b>KUNING ⚠️ ADA DOUBLE</b><br>
-- Jangan copy dulu kalau masih kuning, benerin dulu yang double-nya / hapus salah satu
+<b>TrackingNo NGIKUT ATAS:</b> Tulis TrackingNo di atas sampai selesai -> isi Material baru -> TrackingNo langsung ikut full. Kalau Material udah duluan diisi, isi TrackingNo di atas terus klik keluar, yang bawah langsung keisi.
 </div>
 <div id="dupWarnPR" class="dup-warn"></div>
 <div class="menu menu-block open" id="menu-block-pr">
   <div class="menu-head" onclick="toggleMenu('menu-block-pr')"><span>📦 COPY PER BLOCK 10 BARIS BUAT SAP</span><span class="arrow">▼</span></div>
-  <div class="menu-body"><div id="blocksPR"></div><p style="font-size:12px;color:#555;margin:6px 0 0">Pencet Block 1 -> paste di SAP -> pencet Block 2 -> paste di SAP -> dst. Yang udah di-copy jadi MERAH + tombolnya jadi HIJAU.</p></div>
+  <div class="menu-body"><div id="blocksPR"></div></div>
 </div>
 <p id="jmlPR" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
-
-<!-- ================= IW32 - Lo... UDAH DIHAPUS ================= -->
 <div id="sectionIW32" class="hidden">
 <h3>Input Material - IW32</h3>
 <div class="wrap">
@@ -126,7 +116,7 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 <tr><th>Hapus</th><th>Item...</th><th>Component</th><th>Description</th><th>Reqmt Qty</th><th>UM</th><th>IC</th><th>S...</th><th>SLoc ▼</th><th>Plnt</th><th>Act.</th><th>Batch ▼</th><th>Proc Category</th><th>Receipt</th></tr>
 </table>
 </div>
-<div class="tip"><b>ATURAN OTOMATIS:</b> SLoc ZZZZ -> Batch Z-SCRAP | SLoc SP01 / CH01 -> Batch Z-NEW<br><b>MENU DI BAWAH:</b> Klik judul menu-nya buat buka / tutup.</div>
+<div class="tip"><b>ATURAN OTOMATIS:</b> SLoc ZZZZ -> Batch Z-SCRAP | SLoc SP01 / CH01 -> Batch Z-NEW</div>
 <div id="dupWarnIW" class="dup-warn"></div>
 <div class="menu menu-block open" id="menu-block-iw"><div class="menu-head" onclick="toggleMenu('menu-block-iw')"><span>📦 COPY PER BLOCK 10 BARIS BUAT SAP</span><span class="arrow">▼</span></div><div class="menu-body"><div id="blocksIW"></div></div></div>
 <div class="menu menu-batch" id="menu-batch"><div class="menu-head" onclick="toggleMenu('menu-batch')"><span>⚡ SET BATCH</span><span class="arrow">▼</span></div><div class="menu-body"><button class="btn-batch" onclick="setAllBatch('Z-NEW')">SET SEMUA JADI Z-NEW</button><button class="btn-batch" onclick="setAllBatch('Z-SCRAP')">SET SEMUA JADI Z-SCRAP</button><button class="btn-batch" style="background:#888" onclick="setAllBatch('')">SET SEMUA JADI KOSONG (BLANK)</button></div></div>
@@ -134,7 +124,6 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 <div class="menu menu-receipt" id="menu-receipt"><div class="menu-head" onclick="toggleMenu('menu-receipt')"><span>👤 SET NAMA RECEIPT</span><span class="arrow">▼</span></div><div class="menu-body"><input id="receiptAll" placeholder="Tulis nama Receipt di sini, contoh: SORAYA" oninput="this.value=this.value.toUpperCase()" style="height:36px;font-size:14px;font-weight:bold;background:#fff;border:1px solid #ccc;border-radius:6px;padding:0 8px;width:100%;box-sizing:border-box"><button class="btn-receipt" onclick="setAllReceipt()">✅ ISI NAMA INI KE SEMUA BARIS YANG ADA COMPONENT-NYA</button><button class="btn-receipt" style="background:#888" onclick="clearAllReceipt()">🗑️ KOSONGIN SEMUA RECEIPT</button></div></div>
 <p id="jmlIW" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
-
 <div class="sticky-bar">
   <button class="orange" onclick="addRowsCurrent(10)">+ Tambah 10 Baris</button>
   <button class="orange" onclick="addRowsCurrent(100)">+ Tambah 100 Baris</button>
@@ -156,23 +145,46 @@ function toggleMenu(id){ var el=document.getElementById(id); if(el) el.classList
 function doCopy(text, okMsg){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ document.getElementById('msg').innerText=okMsg; }).catch(function(){ fallbackCopy(text, okMsg); }); } else { fallbackCopy(text, okMsg); } }
 function fallbackCopy(text, okMsg){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); document.getElementById('msg').innerText=okMsg; }catch(e){ alert('Copy gagal bro'); } document.body.removeChild(ta); }
 
-/* ================= PR - ME51N ================= */
+/* ================= PR - TrackingNo NGIKUT ATAS, 2 CARA ================= */
 var isDraggingPR=false, startRowPR=null, lastRowPR=null, didDragPR=false;
+var lastTracking='';
 function getDelPR(){ var d=new Date(); d.setMonth(d.getMonth()+2); var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd; var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm; return dd+'.'+mm+'.'+d.getFullYear(); }
-function cekIsiTracking(el){ if(el.value.trim()!==''){ el.classList.add('filled'); } else { el.classList.remove('filled'); } }
+/* Pas lagi ngetik: CUMA simpen, jangan isi ke bawah. Kalau isi di sini, baru ketik "D" langsung kecopy "D" dan nyangkut. */
+function cekIsiTracking(el){
+  var v=el.value.trim();
+  if(v!==''){ el.classList.add('filled'); lastTracking=v; }
+  else { el.classList.remove('filled'); }
+}
+/* Pas selesai ngetik TrackingNo (klik keluar / pindah kolom): isi baris yang UDAH ada Material-nya tapi TrackingNo-nya masih kosong. Baris kosong Material-nya dibiarin kosong. */
+function applyTracking(el){
+  var v=el.value.trim();
+  if(v==='') return;
+  lastTracking=v;
+  var rows=document.querySelectorAll('#prTable tr');
+  for(var i=1;i<rows.length;i++){
+    var inp=rows[i].querySelectorAll('input');
+    var t=rows[i].querySelector('.tracking');
+    if(inp[4] && inp[4].value.trim()!=='' && t && t.value.trim()===''){ t.value=v; t.classList.add('filled'); }
+  }
+}
 function checkDupPR(){
   var rows=document.querySelectorAll('#prTable tr'); var map={}, dups={};
   for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); var mat=inp[4] ? inp[4].value.trim().toUpperCase() : ''; if(mat==='') continue; if(map[mat]) dups[mat]=true; else map[mat]=true; }
   var dupList=[];
   for(var i2=1;i2<rows.length;i2++){ var inp2=rows[i2].querySelectorAll('input'); var mat2=inp2[4] ? inp2[4].value.trim().toUpperCase() : ''; if(mat2 && dups[mat2]){ rows[i2].classList.add('dup'); if(dupList.indexOf(mat2)===-1) dupList.push(mat2); } else { rows[i2].classList.remove('dup'); } }
   var warn=document.getElementById('dupWarnPR');
-  if(dupList.length>0){ warn.style.display='block'; warn.innerHTML='⚠️ ADA MATERIAL DOUBLE ('+dupList.length+' jenis): '+dupList.join(', ')+' — Baris kuning itu yang double. Hapus / ganti salah satu dulu sebelum copy ke SAP!'; } else { warn.style.display='none'; warn.innerHTML=''; }
+  if(dupList.length>0){ warn.style.display='block'; warn.innerHTML='⚠️ ADA MATERIAL DOUBLE ('+dupList.length+' jenis): '+dupList.join(', '); } else { warn.style.display='none'; warn.innerHTML=''; }
 }
 function isiPR(el){
   var tr=el.closest('tr'); tr.classList.remove('copied');
   var del=tr.querySelector('.deldate'); var pl=tr.querySelector('.plant'); var sl=tr.querySelector('.storloc'); var rq=tr.querySelector('.req'); var po=tr.querySelector('.porg');
-  if(el.value.trim().length>0){ del.value=getDelPR(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG'; var rows=document.querySelectorAll('#prTable tr'); if(tr===rows[rows.length-1]) addRowsPR(1); }
-  else { del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value=''; }
+  var track=tr.querySelector('.tracking');
+  if(el.value.trim().length>0){
+    del.value=getDelPR(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG';
+    /* CARA 1: Pas Material BARU dimasukin, TrackingNo langsung ikut yang atas, full */
+    if(track && track.value.trim()==='' && lastTracking!==''){ track.value=lastTracking; track.classList.add('filled'); }
+    var rows=document.querySelectorAll('#prTable tr'); if(tr===rows[rows.length-1]) addRowsPR(1);
+  } else { del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value=''; }
   updateJmlPR();
 }
 function hapusPR(btn){ btn.closest('tr').remove(); var rows=document.querySelectorAll('#prTable tr'); for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[1]) inp[1].value=i*10; } updateJmlPR(); }
@@ -182,7 +194,7 @@ function makePRRow(itemNo){
   +'<td><input readonly></td><td><input value="'+itemNo+'" readonly></td><td><input readonly></td><td><input readonly></td>'
   +'<td><input class="mat" oninput="isiPR(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>'
   +'<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>'
-  +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
+  +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" onchange="applyTracking(this)" onblur="applyTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
   return tr;
 }
 function addRowsPR(n){ var table=document.getElementById('prTable'); var cur=table.querySelectorAll('tr').length-1; for(var k=0;k<n;k++){ table.appendChild(makePRRow(String((cur+k+1)*10))); } updateJmlPR(); }
@@ -193,29 +205,29 @@ function clearSelectPR(){ document.querySelectorAll('#prTable tr.selected').forE
 function selectRangePR(a,b){ var rows=document.querySelectorAll('#prTable tr'); var s=Math.min(a,b), e=Math.max(a,b); clearSelectPR(); for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); } }
 function copySelectedPR(){
   var sel=document.querySelectorAll('#prTable tr.selected'); if(sel.length===0) return false;
-  if(sel.length>10){ alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja.'); sel=Array.prototype.slice.call(sel,0,10); }
+  if(sel.length>10){ alert('Maksimal 10 baris per copy bro!'); sel=Array.prototype.slice.call(sel,0,10); }
   var lines=[], copied=[];
   for(var i=0;i<sel.length;i++){ var inp=sel[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!==''){ lines.push(getRowTextPR(sel[i])); copied.push(sel[i]); } }
   if(lines.length===0) return false;
-  doCopy(lines.join('\n'), 'Berhasil copy '+lines.length+' baris! Udah jadi MERAH.');
+  doCopy(lines.join('\n'), 'Berhasil copy '+lines.length+' baris!');
   copied.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); }); renderBlocksPR(); return true;
 }
 function copyBlockPR(blockIdx){
   var rows=document.querySelectorAll('#prTable tr'); var start=1+blockIdx*10; var end=Math.min(start+9, rows.length-1); var hasDup=false; for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; }
-  if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA MATERIAL DOUBLE (KUNING) !\n\nTetep copy juga? OK = tetep copy, Cancel = benerin dulu.')) return; }
+  if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA MATERIAL DOUBLE! Tetep copy?')) return; }
   var lines=[], copied=[];
   for(var i=start;i<=end;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!==''){ lines.push(getRowTextPR(rows[i])); copied.push(rows[i]); } }
-  if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro, isi Material dulu'); return; }
-  doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris! Paste di SAP sekarang.');
+  if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro'); return; }
+  doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris!');
   copied.forEach(function(tr){ tr.classList.add('copied'); });
-  var btn=document.getElementById('btn-block-pr-'+blockIdx); if(btn){ btn.classList.add('done'); document.querySelectorAll('#blocksPR .btn-block').forEach(function(b){b.classList.remove('active');}); btn.classList.add('active'); var nb=document.getElementById('btn-block-pr-'+(blockIdx+1)); if(nb) nb.scrollIntoView({behavior:'smooth',block:'center'}); }
+  var btn=document.getElementById('btn-block-pr-'+blockIdx); if(btn){ btn.classList.add('done'); document.querySelectorAll('#blocksPR .btn-block').forEach(function(b){b.classList.remove('active');}); btn.classList.add('active'); }
 }
 function renderBlocksPR(){
   var rows=document.querySelectorAll('#prTable tr'); var total=0;
   for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!=='') total++; }
-  if(total===0){ document.getElementById('blocksPR').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Material dulu, nanti tombol block-nya muncul sendiri.</p>'; return; }
+  if(total===0){ document.getElementById('blocksPR').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Material dulu.</p>'; return; }
   var html=''; var totalBlocks=Math.ceil(total/10);
-  for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var e=Math.min(s+9, rows.length-1); var itemAwal=rows[s].querySelectorAll('input')[1].value; var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=e;k++){ var ii=rows[k].querySelectorAll('input'); if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button id="btn-block-pr-'+b+'" class="'+cls+'" onclick="copyBlockPR('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>'; }
+  for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var itemAwal=rows[s].querySelectorAll('input')[1].value; var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=Math.min(s+9, rows.length-1);k++){ var ii=rows[k].querySelectorAll('input'); if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button id="btn-block-pr-'+b+'" class="'+cls+'" onclick="copyBlockPR('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>'; }
   document.getElementById('blocksPR').innerHTML=html;
 }
 function handlePastePR(e){
@@ -224,11 +236,9 @@ function handlePastePR(e){
   var lines=text.replace(/\r/g,'').split('\n'); while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop();
   var table=document.getElementById('prTable'); var need=startTr.rowIndex+lines.length-1; var cur=table.querySelectorAll('tr').length-1; if(need>cur) addRowsPR(need-cur+1);
   var allRows=table.querySelectorAll('tr');
-  for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=row.querySelectorAll('input'); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==4) continue; inputs[colIdx].value=cols[c].trim(); if(inputs[colIdx].classList.contains('tracking')) cekIsiTracking(inputs[colIdx]); if(colIdx===4) isiPR(inputs[colIdx]); } } }
-  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus! Otomatis kebagi jadi '+Math.ceil(lines.length/10)+' Block @10.'; updateJmlPR();
+  for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=row.querySelectorAll('input'); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==4) continue; inputs[colIdx].value=cols[c].trim(); if(inputs[colIdx].classList.contains('tracking')){ cekIsiTracking(inputs[colIdx]); applyTracking(inputs[colIdx]); } if(colIdx===4) isiPR(inputs[colIdx]); } } }
+  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris!'; updateJmlPR();
 }
-
-/* ================= IW32 - TANPA Lo... ================= */
 var lastReceipt='', lastBatch='Z-NEW', lastSLoc='SP01';
 function FIW(tr){ return tr.querySelectorAll('input,select'); }
 function batchDariSLoc(s){ if(s==='ZZZZ') return 'Z-SCRAP'; return 'Z-NEW'; }
@@ -246,16 +256,14 @@ function addRowsIW(n){ var table=document.getElementById('iwTable'); var cur=tab
 function hapusIW(btn){ btn.closest('tr').remove(); var rows=document.querySelectorAll('#iwTable tr'); for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[0]) FIW(rows[i])[0].value=String(i*10).padStart(4,'0'); } updateJmlIW(); }
 function updateJmlIW(){ var rows=document.querySelectorAll('#iwTable tr').length-1; document.getElementById('jmlIW').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris'; var rs=document.querySelectorAll('#iwTable tr'); for(var i=1;i<rs.length;i++){ rs[i].classList.remove('block-end','block-1','block-2'); var bi=Math.floor((i-1)/10); if(bi%2===0) rs[i].classList.add('block-1'); else rs[i].classList.add('block-2'); if(i%10===0) rs[i].classList.add('block-end'); } checkDupIW(); renderBlocksIW(); }
 function getRowTextIW(tr){ var inputs=FIW(tr); var vals=[]; for(var j=1;j<inputs.length;j++){ vals.push(inputs[j].value); } return vals.join('\t'); }
-function copyBlockIW(blockIdx){ var rows=document.querySelectorAll('#iwTable tr'); var start=1+blockIdx*10; var end=Math.min(start+9, rows.length-1); var hasDup=false; for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; } if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA COMPONENT DOUBLE (KUNING) !\nTetep copy juga?')) return; } var lines=[], copied=[]; for(var i=start;i<=end;i++){ var inp=FIW(rows[i]); if(inp[1] && inp[1].value.trim()!==''){ lines.push(getRowTextIW(rows[i])); copied.push(rows[i]); } } if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro'); return; } doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris! Paste di SAP sekarang.'); copied.forEach(function(tr){ tr.classList.add('copied'); }); renderBlocksIW(); }
-function renderBlocksIW(){ var rows=document.querySelectorAll('#iwTable tr'); var total=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!=='') total++; } if(total===0){ document.getElementById('blocksIW').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Component dulu.</p>'; return; } var html=''; var totalBlocks=Math.ceil(total/10); for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=Math.min(s+9, rows.length-1);k++){ var ii=FIW(rows[k]); if(ii[1] && ii[1].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button class="'+cls+'" onclick="copyBlockIW('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris</button>'; } document.getElementById('blocksIW').innerHTML=html; }
-function handlePasteIW(e){ var target=e.target; if(!target || (target.tagName!=='INPUT' && target.tagName!=='SELECT')) return; var text=(e.clipboardData || window.clipboardData).getData('text'); if(!text) return; if(text.indexOf('\n')===-1 && text.indexOf('\t')===-1 && text.indexOf('\r')===-1) return; e.preventDefault(); var startTr=target.closest('tr'); var startInputs=FIW(startTr); var startCol=-1; for(var i=0;i<startInputs.length;i++){ if(startInputs[i]===target) startCol=i; } var lines=text.replace(/\r/g,'').split('\n'); while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop(); var table=document.getElementById('iwTable'); var need=startTr.rowIndex+lines.length-1; var cur=table.querySelectorAll('tr').length-1; if(need>cur) addRowsIW(need-cur+1); var allRows=table.querySelectorAll('tr'); for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=FIW(row); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==1) continue; inputs[colIdx].value=cols[c].trim(); if(colIdx===1) isiIW(inputs[colIdx]); if(colIdx===7 && cols[c].trim()!==''){ lastSLoc=cols[c].trim(); lastBatch=batchDariSLoc(cols[c].trim()); } if(colIdx===10 && cols[c].trim()!==''){ lastBatch=cols[c].trim(); } if(colIdx===12 && cols[c].trim()!==''){ lastReceipt=cols[c].trim().toUpperCase(); } } } } document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus!'; updateJmlIW(); }
-
+function copyBlockIW(blockIdx){ var rows=document.querySelectorAll('#iwTable tr'); var start=1+blockIdx*10; var end=Math.min(start+9, rows.length-1); var hasDup=false; for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; } if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA COMPONENT DOUBLE!')) return; } var lines=[], copied=[]; for(var i=start;i<=end;i++){ var inp=FIW(rows[i]); if(inp[1] && inp[1].value.trim()!==''){ lines.push(getRowTextIW(rows[i])); copied.push(rows[i]); } } if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro'); return; } doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris!'); copied.forEach(function(tr){ tr.classList.add('copied'); }); renderBlocksIW(); }
+function renderBlocksIW(){ var rows=document.querySelectorAll('#iwTable tr'); var total=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!=='') total++; } if(total===0){ document.getElementById('blocksIW').innerHTML='<p style="color:#888;font-size:13px">Belum ada data.</p>'; return; } var html=''; var totalBlocks=Math.ceil(total/10); for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=Math.min(s+9, rows.length-1);k++){ var ii=FIW(rows[k]); if(ii[1] && ii[1].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button class="'+cls+'" onclick="copyBlockIW('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris</button>'; } document.getElementById('blocksIW').innerHTML=html; }
+function handlePasteIW(e){ var target=e.target; if(!target || (target.tagName!=='INPUT' && target.tagName!=='SELECT')) return; var text=(e.clipboardData || window.clipboardData).getData('text'); if(!text) return; if(text.indexOf('\n')===-1 && text.indexOf('\t')===-1 && text.indexOf('\r')===-1) return; e.preventDefault(); var startTr=target.closest('tr'); var startInputs=FIW(startTr); var startCol=-1; for(var i=0;i<startInputs.length;i++){ if(startInputs[i]===target) startCol=i; } var lines=text.replace(/\r/g,'').split('\n'); while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop(); var table=document.getElementById('iwTable'); var need=startTr.rowIndex+lines.length-1; var cur=table.querySelectorAll('tr').length-1; if(need>cur) addRowsIW(need-cur+1); var allRows=table.querySelectorAll('tr'); for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=FIW(row); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==1) continue; inputs[colIdx].value=cols[c].trim(); if(colIdx===1) isiIW(inputs[colIdx]); } } } document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris!'; updateJmlIW(); }
 function addRowsCurrent(n){ if(currentMode==='PR') addRowsPR(n); else addRowsIW(n); }
 var isDraggingIW=false, startRowIW=null, lastRowIW=null, didDragIW=false;
 function clearSelectIW(){ document.querySelectorAll('#iwTable tr.selected').forEach(function(r){r.classList.remove('selected');}); }
 function selectRangeIW(a,b){ var rows=document.querySelectorAll('#iwTable tr'); var s=Math.min(a,b), e=Math.max(a,b); clearSelectIW(); for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); } }
 function copySelectedIW(){ var sel=document.querySelectorAll('#iwTable tr.selected'); if(sel.length===0) return false; if(sel.length>10){ alert('Maksimal 10 baris!'); sel=Array.prototype.slice.call(sel,0,10); } var lines=[], copied=[]; for(var i=0;i<sel.length;i++){ var inp=FIW(sel[i]); if(inp[1] && inp[1].value.trim()!==''){ lines.push(getRowTextIW(sel[i])); copied.push(sel[i]); } } if(lines.length===0) return false; doCopy(lines.join('\n'), 'Berhasil copy '+lines.length+' baris!'); copied.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); }); renderBlocksIW(); return true; }
-
 document.addEventListener('DOMContentLoaded', function(){
   var prTable=document.getElementById('prTable'); var iwTable=document.getElementById('iwTable');
   prTable.addEventListener('paste', handlePastePR);
