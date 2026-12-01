@@ -18,6 +18,7 @@ input:focus,select:focus{background:#ffffcc}
 input.auto{background:#f9f9f9}
 input.mat,input.comp{background:#fff8c5;font-weight:bold}
 input.receipt{background:#e8f5e9;font-weight:bold}
+input.refitm{background:#fff8e1;font-weight:bold}
 input.tracking{background:#ffe6e6 !important}
 input.tracking.filled{background:#e6ffe6 !important}
 select.batch{cursor:pointer;background:#fff8e1;font-weight:bold}
@@ -95,10 +96,10 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 <div class="wrap">
 <table id="prTable">
 <colgroup>
-<col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px"><col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px"><col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px"><col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px"><col style="width:80px"><col style="width:40px"><col style="width:60px">
+<col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px"><col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px"><col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px"><col style="width:70px"><col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px"><col style="width:80px"><col style="width:40px"><col style="width:60px">
 </colgroup>
 <tr>
-<th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
+<th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Ref.Itm</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
 </tr>
 </table>
 </div>
@@ -197,6 +198,7 @@ function makePRRow(itemNo){
   +'<td><input readonly></td><td><input value="'+itemNo+'" readonly></td><td><input readonly></td><td><input readonly></td>'
   +'<td><input class="mat" oninput="isiPR(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>'
   +'<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>'
+  +'<td><input class="refitm" placeholder="Ref.Itm"></td>'
   +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" onchange="applyTracking(this)" onblur="applyTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
   return tr;
 }
