@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PR ME51N + IW32 - Diamond</title>
 <style>
@@ -144,18 +146,14 @@ function setMode(m){
 function toggleMenu(id){ var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
 function doCopy(text, okMsg){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ document.getElementById('msg').innerText=okMsg; }).catch(function(){ fallbackCopy(text, okMsg); }); } else { fallbackCopy(text, okMsg); } }
 function fallbackCopy(text, okMsg){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); document.getElementById('msg').innerText=okMsg; }catch(e){ alert('Copy gagal bro'); } document.body.removeChild(ta); }
-
-/* ================= PR - TrackingNo NGIKUT ATAS, 2 CARA ================= */
 var isDraggingPR=false, startRowPR=null, lastRowPR=null, didDragPR=false;
 var lastTracking='';
 function getDelPR(){ var d=new Date(); d.setMonth(d.getMonth()+2); var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd; var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm; return dd+'.'+mm+'.'+d.getFullYear(); }
-/* Pas lagi ngetik: CUMA simpen, jangan isi ke bawah. Kalau isi di sini, baru ketik "D" langsung kecopy "D" dan nyangkut. */
 function cekIsiTracking(el){
   var v=el.value.trim();
   if(v!==''){ el.classList.add('filled'); lastTracking=v; }
   else { el.classList.remove('filled'); }
 }
-/* Pas selesai ngetik TrackingNo (klik keluar / pindah kolom): isi baris yang UDAH ada Material-nya tapi TrackingNo-nya masih kosong. Baris kosong Material-nya dibiarin kosong. */
 function applyTracking(el){
   var v=el.value.trim();
   if(v==='') return;
@@ -181,7 +179,6 @@ function isiPR(el){
   var track=tr.querySelector('.tracking');
   if(el.value.trim().length>0){
     del.value=getDelPR(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG';
-    /* CARA 1: Pas Material BARU dimasukin, TrackingNo langsung ikut yang atas, full */
     if(track && track.value.trim()==='' && lastTracking!==''){ track.value=lastTracking; track.classList.add('filled'); }
     var rows=document.querySelectorAll('#prTable tr'); if(tr===rows[rows.length-1]) addRowsPR(1);
   } else { del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value=''; }
