@@ -23,6 +23,10 @@ tr.selected td:nth-child(n+6){outline:2px solid #007bff;outline-offset:-2px}
 tr.selected td:nth-child(n+6) input{background:#dbeeff !important}
 tr.copied td:nth-child(n+6) input{background:#ffcccc !important}
 tr.copied td:nth-child(n+6){background:#ffcccc}
+/* PEMBATAS BLOCK 10 BARIS */
+tr.block-end td{border-bottom:3px solid #003399 !important}
+tr.block-1 td:nth-child(n+6){background:#f0f8ff}
+tr.block-2 td:nth-child(n+6){background:#fffaf0}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
 .header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px}
 .header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
@@ -30,6 +34,11 @@ tr.copied td:nth-child(n+6){background:#ffcccc}
 .header-text p{font-size:12px;margin:2px 0 0;color:#555}
 .btn-del{width:100%;height:28px;margin:0;padding:0;background:#ff4444;color:#fff;border:none;border-radius:0;font-size:14px;cursor:pointer}
 .btn-del:active{background:#cc0000}
+.block-box{background:#eef4ff;border:2px solid #003399;border-radius:8px;padding:10px;margin-top:10px}
+.block-box h4{margin:0 0 8px;font-size:14px;color:#003399}
+.btn-block{background:#003399;color:#fff;padding:10px;margin:4px 0;font-size:13px}
+.btn-block.done{background:#28a745 !important}
+.btn-block.active{outline:3px solid #ff9800}
 </style>
 </head>
 <body>
@@ -89,21 +98,62 @@ tr.copied td:nth-child(n+6){background:#ffcccc}
 <td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
 <td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
+<tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
+<td><input readonly></td><td><input value="60" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
+<td><input readonly></td><td><input value="70" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
+<td><input readonly></td><td><input value="80" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
+<td><input readonly></td><td><input value="90" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
+<tr>
+<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
+<td><input readonly></td><td><input value="100" readonly></td><td><input readonly></td><td><input readonly></td>
+<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
+<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
+<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
+</tr>
 </table>
 </div>
 <div class="tip">
-<b>CARA PAKAI:</b><br>
-- Paste banyak dari Excel: klik di Material / TrackingNo pertama, <b>Ctrl + V</b> langsung nyebar ke bawah<br>
-- Copy ke SAP: <b>Klik tahan di Material + geser</b> = copy, jadi <b>MERAH</b> | <b>Klik 2x</b> = copy 1 baris<br>
-- TrackingNo: kalau kosong warnanya pink muda, kalau udah diisi jadi hijau muda. <b>Gak ada popup lagi.</b><br>
-- <b>🗑️ di depan</b> = hapus baris
+<b>CARA PAKAI BLOCK 10 - BARU:</b><br>
+- Tiap <b>10 baris = 1 BLOCK</b>. Ada garis biru tebal tiap 10 baris, jadi keliatan jelas<br>
+- Block 1 = Item 10-100, Block 2 = Item 110-200, Block 3 = Item 210-300, dst<br>
+- Paste dari Excel boleh banyak sekaligus, nanti otomatis kebagi per block<br>
+- Copy ke SAP <b>wajib per-block</b>, jangan langsung 100 baris
 </div>
-<button class="orange" onclick="addRows(10)">+ Tambah 10 Baris</button>
-<button class="orange" onclick="addRows(100)">+ Tambah 100 Baris</button>
-<button class="green" onclick="copySAP()">COPY BUAT SAP - MULAI DARI MATERIAL</button>
+
+<div class="block-box">
+<h4>📦 COPY PER BLOCK 10 BARIS BUAT SAP</h4>
+<div id="blocks"></div>
+<p style="font-size:12px;color:#555;margin:6px 0 0">Pencet Block 1 -> paste di SAP -> pencet Block 2 -> paste di SAP -> dst. Yang udah di-copy jadi MERAH + tombolnya jadi HIJAU.</p>
+</div>
+
+<button class="orange" onclick="addRows(10)">+ Tambah 10 Baris (1 Block)</button>
+<button class="orange" onclick="addRows(100)">+ Tambah 100 Baris (10 Block)</button>
 <button class="blue" onclick="location.reload()">Refresh / Kosongin Lagi</button>
 <p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
-<p id="jml" style="text-align:center;font-size:12px;color:#666">Total baris: 5</p>
+<p id="jml" style="text-align:center;font-size:12px;color:#666">Total baris: 10</p>
 <script>
 var isDragging=false, startRow=null, lastRow=null, didDrag=false;
 function getDel(){
@@ -135,12 +185,6 @@ function isi(el){
 }
 function hapus(btn){
   var tr=btn.parentNode.parentNode;
-  var inputs=tr.querySelectorAll('input');
-  var mat = inputs[4] ? inputs[4].value : '';
-  var item = inputs[1] ? inputs[1].value : '';
-  if(mat.trim()!==''){
-    if(!confirm('Hapus Item '+item+' - '+mat+' ?')) return;
-  }
   tr.remove();
   var rows=document.querySelectorAll('#prTable tr');
   for(var i=1;i<rows.length;i++){
@@ -170,7 +214,18 @@ function addRows(n){
 }
 function updateJml(){
   var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
-  document.getElementById('jml').innerText='Total baris: '+rows+' - Bisa sampai ratusan, pencet Tambah 100 Baris kalau kurang';
+  document.getElementById('jml').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris';
+  markBlocks();
+  renderBlocks();
+}
+function markBlocks(){
+  var rows=document.querySelectorAll('#prTable tr');
+  for(var i=1;i<rows.length;i++){
+    rows[i].classList.remove('block-end','block-1','block-2');
+    var blockIdx=Math.floor((i-1)/10);
+    if(blockIdx%2===0) rows[i].classList.add('block-1'); else rows[i].classList.add('block-2');
+    if(i%10===0) rows[i].classList.add('block-end');
+  }
 }
 function getRowText(tr){
   var inputs=tr.querySelectorAll('input');
@@ -189,35 +244,96 @@ function selectRange(a,b){
 }
 function copySelected(){
   var sel=document.querySelectorAll('#prTable tr.selected');
-  var lines=[];
-  var copiedRows=[];
-  for(var i=0;i<sel.length;i++){
-    var tr=sel[i];
-    var inputs=tr.querySelectorAll('input');
-    if(inputs[4] && inputs[4].value.trim()!==''){ lines.push(getRowText(tr)); copiedRows.push(tr); }
+  if(sel.length>10){
+    alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja. Sisanya copy di block berikutnya.');
+    // potong jadi 10 pertama
+    var lines=[];
+    var copiedRows=[];
+    for(var i=0;i<10;i++){
+      var tr=sel[i];
+      var inputs=tr.querySelectorAll('input');
+      if(inputs[4] && inputs[4].value.trim()!==''){ lines.push(getRowText(tr)); copiedRows.push(tr); }
+    }
+    if(lines.length===0) return false;
+    navigator.clipboard.writeText(lines.join('\n')).then(function(){
+      document.getElementById('msg').innerText='Berhasil copy 10 baris (Block) ! Udah jadi MERAH.';
+      copiedRows.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
+      renderBlocks();
+    });
+    return true;
   }
-  if(lines.length==0) return false;
-  navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris dari Material ke depan! Udah jadi MERAH.';
-    copiedRows.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
+  var lines2=[];
+  var copiedRows2=[];
+  for(var i2=0;i2<sel.length;i2++){
+    var tr2=sel[i2];
+    var inputs2=tr2.querySelectorAll('input');
+    if(inputs2[4] && inputs2[4].value.trim()!==''){ lines2.push(getRowText(tr2)); copiedRows2.push(tr2); }
+  }
+  if(lines2.length==0) return false;
+  navigator.clipboard.writeText(lines2.join('\n')).then(function(){
+    document.getElementById('msg').innerText='Berhasil copy '+lines2.length+' baris! Udah jadi MERAH.';
+    copiedRows2.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
+    renderBlocks();
   });
   return true;
 }
-function copySAP(){
+// COPY PER BLOCK - BARU
+function copyBlock(blockIdx){
   var rows=document.querySelectorAll('#prTable tr');
+  var start = 1 + blockIdx*10;
+  var end = Math.min(start+9, rows.length-1);
   var lines=[];
   var copiedRows=[];
-  for(var i=1;i<rows.length;i++){
+  for(var i=start;i<=end;i++){
     var inputs=rows[i].querySelectorAll('input');
-    var vals=[];
-    for(var j=4;j<inputs.length;j++){vals.push(inputs[j].value);}
-    if(inputs[4].value.trim()!==''){ lines.push(vals.join('\t')); copiedRows.push(rows[i]); }
+    if(inputs[4] && inputs[4].value.trim()!==''){ lines.push(getRowText(rows[i])); copiedRows.push(rows[i]); }
   }
-  if(lines.length==0){alert('Isi Material dulu di kolom Material');return;}
+  if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro, isi Material dulu'); return; }
   navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    document.getElementById('msg').innerText='Berhasil copy '+lines.length+' baris! Udah jadi MERAH semua.';
+    var itemAwal = rows[start].querySelectorAll('input')[1].value;
+    var itemAkhir = rows[start+lines.length-1].querySelectorAll('input')[1].value;
+    document.getElementById('msg').innerText='✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris (Item '+itemAwal+' - '+itemAkhir+') ! Paste di SAP sekarang.';
     copiedRows.forEach(function(tr){ tr.classList.add('copied'); });
+    // tandai block ini udah ke-copy
+    var btn=document.getElementById('btn-block-'+blockIdx);
+    if(btn) btn.classList.add('done');
+    // highlight block yang aktif
+    document.querySelectorAll('.btn-block').forEach(function(b){b.classList.remove('active');});
+    if(btn) btn.classList.add('active');
+    // auto scroll ke block berikutnya
+    var nextBtn=document.getElementById('btn-block-'+(blockIdx+1));
+    if(nextBtn) nextBtn.scrollIntoView({behavior:'smooth',block:'center'});
   });
+}
+function renderBlocks(){
+  var rows=document.querySelectorAll('#prTable tr');
+  var totalData=0;
+  for(var i=1;i<rows.length;i++){
+    var inp=rows[i].querySelectorAll('input');
+    if(inp[4] && inp[4].value.trim()!=='') totalData++;
+  }
+  if(totalData===0){
+    document.getElementById('blocks').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Material dulu, nanti tombol block-nya muncul sendiri.</p>';
+    return;
+  }
+  var totalBlocks=Math.ceil(totalData/10);
+  var html='';
+  for(var b=0;b<totalBlocks;b++){
+    var s=1+b*10;
+    var e=Math.min(s+9, rows.length-1);
+    var itemAwal=rows[s].querySelectorAll('input')[1].value;
+    var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value;
+    var cnt=0, allCopied=true;
+    for(var k=s;k<=e;k++){
+      var ii=rows[k].querySelectorAll('input');
+      if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; }
+    }
+    if(cnt===0) continue;
+    var cls=allCopied ? 'btn-block done' : 'btn-block';
+    var label=allCopied ? '✅ SUDAH COPY' : '📋 COPY';
+    html+='<button id="btn-block-'+b+'" class="'+cls+'" onclick="copyBlock('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>';
+  }
+  document.getElementById('blocks').innerHTML=html;
 }
 function handlePaste(e){
   var target=e.target;
@@ -252,7 +368,7 @@ function handlePaste(e){
       }
     }
   }
-  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus!';
+  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus! Otomatis kebagi jadi '+Math.ceil(lines.length/10)+' Block @10.';
   updateJml();
 }
 document.addEventListener('DOMContentLoaded', function(){
@@ -312,6 +428,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('mousedown', function(e){
     if(!e.target.closest('#prTable')){ clearSelect(); }
   });
+  updateJml();
 });
 </script>
 </body>
