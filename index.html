@@ -3,48 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PR SAP ME51N</title>
+<title>PR ME51N + IW32 - Diamond</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:5px}
+body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:5px;padding-bottom:120px}
 h3{font-size:15px;margin:5px 0}
 .wrap{overflow-x:auto;border:1px solid #999}
 table{border-collapse:collapse;width:2100px;table-layout:fixed;font-size:12px}
 th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap}
 td{border:1px solid #ccc;padding:0;height:28px}
-input{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent;user-select:text;-webkit-user-select:text}
-input:focus{background:#ffffcc}
+input,select{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent;user-select:text;-webkit-user-select:text}
+input:focus,select:focus{background:#ffffcc}
 input.auto{background:#f9f9f9}
-input.mat{background:#fff8c5;font-weight:bold}
+input.mat,input.comp{background:#fff8c5;font-weight:bold}
+input.receipt{background:#e8f5e9;font-weight:bold}
 input.tracking{background:#ffe6e6 !important}
 input.tracking.filled{background:#e6ffe6 !important}
+select.batch{cursor:pointer;background:#fff8e1;font-weight:bold}
+select.sloc{cursor:pointer;background:#e3f2fd;font-weight:bold}
 button{padding:12px;border:none;border-radius:6px;color:#fff;font-weight:bold;width:100%;margin-top:8px;font-size:14px}
-.blue{background:#007bff} .green{background:#28a745} .orange{background:#ff9800}
-tr.selected td:nth-child(n+6){outline:2px solid #007bff;outline-offset:-2px}
-tr.selected td:nth-child(n+6) input{background:#dbeeff !important}
-tr.copied td:nth-child(n+6) input{background:#ffcccc !important}
-tr.copied td:nth-child(n+6){background:#ffcccc}
+.blue{background:#007bff} .orange{background:#ff9800}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;border-top:3px solid #003399;padding:6px 5px 8px;box-shadow:0 -4px 12px rgba(0,0,0,0.15);display:flex;gap:6px}
+.sticky-bar button{margin:0;padding:12px 4px;font-size:13px;flex:1}
+.sticky-bar .blue{flex:0.7}
+tr.selected td{outline:2px solid #007bff;outline-offset:-2px}
+tr.selected td input, tr.selected td select{background:#dbeeff !important}
+tr.selected td.item-col input{background:#eee !important}
+tr.copied td input, tr.copied td select{background:#ffcccc !important}
+tr.copied td{background:#ffcccc}
+tr.copied td.item-col input{background:#eee !important}
 tr.block-end td{border-bottom:3px solid #003399 !important}
-tr.block-1 td:nth-child(n+6){background:#f0f8ff}
-tr.block-2 td:nth-child(n+6){background:#fffaf0}
-/* DOUBLE MATERIAL - KUNING */
+tr.block-1 td{background:#f0f8ff}
+tr.block-2 td{background:#fffaf0}
 tr.dup td{border:2px solid #ffcc00 !important}
-tr.dup td:nth-child(n+6){background:#fff176 !important}
-tr.dup td:nth-child(n+6) input{background:#fff176 !important}
-tr.dup td:nth-child(6) input{background:#ffcc00 !important;font-weight:bold}
+tr.dup td{background:#fff176 !important}
+tr.dup td input, tr.dup td select{background:#fff176 !important}
+tr.dup td.item-col input{background:#eee !important}
+td.item-col{user-select:none;-webkit-user-select:none;background:#eee}
+td.item-col input{user-select:none !important;-webkit-user-select:none !important;pointer-events:none;color:#555;background:#eee}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
 .header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px}
 .header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
-.header-text h1{font-size:18px;margin:0;color:#003399;letter-spacing:0.5px}
+.header-text h1{font-size:18px;margin:0;color:#003399}
 .header-text p{font-size:12px;margin:2px 0 0;color:#555}
 .btn-del{width:100%;height:28px;margin:0;padding:0;background:#ff4444;color:#fff;border:none;border-radius:0;font-size:14px;cursor:pointer}
-.btn-del:active{background:#cc0000}
-.block-box{background:#eef4ff;border:2px solid #003399;border-radius:8px;padding:10px;margin-top:10px}
-.block-box h4{margin:0 0 8px;font-size:14px;color:#003399}
+.menu{border:2px solid #ddd;border-radius:8px;margin-top:8px;overflow:hidden}
+.menu-head{padding:12px 10px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.menu-head span.arrow{font-size:12px}
+.menu-body{display:none;padding:0 10px 10px}
+.menu.open .menu-body{display:block}
+.menu.open .menu-head span.arrow{transform:rotate(180deg)}
+.menu-receipt{border-color:#2e7d32}
+.menu-receipt .menu-head{background:#e8f5e9;color:#2e7d32}
+.menu-sloc{border-color:#1565c0}
+.menu-sloc .menu-head{background:#e3f2fd;color:#1565c0}
+.menu-batch{border-color:#ff9800}
+.menu-batch .menu-head{background:#fff8e1;color:#e65100}
+.menu-block{border-color:#003399}
+.menu-block .menu-head{background:#eef4ff;color:#003399}
 .btn-block{background:#003399;color:#fff;padding:10px;margin:4px 0;font-size:13px}
 .btn-block.done{background:#28a745 !important}
 .btn-block.active{outline:3px solid #ff9800}
 .btn-block.dup{background:#ffcc00 !important;color:#000 !important;border:2px solid #ff8800}
 .dup-warn{background:#fff3cd;border:2px solid #ffcc00;border-radius:8px;padding:10px;margin-top:10px;color:#856404;font-weight:bold;display:none}
+.btn-batch{background:#ff9800;color:#fff;padding:10px;margin:4px 0;font-size:13px}
+.btn-sloc{background:#1565c0;color:#fff;padding:10px;margin:4px 0;font-size:13px}
+.btn-receipt{background:#2e7d32;color:#fff;padding:10px;margin:4px 0;font-size:13px}
+/* TOMBOL PR / IW32 - VERSI KECIL + ELEGAN */
+.mode-bar{display:flex;gap:8px;margin:6px 0 10px;justify-content:center}
+.mode-bar button{flex:none !important;width:auto !important;padding:7px 18px !important;font-size:12px !important;font-weight:600 !important;border-radius:20px !important;margin:0 !important;box-shadow:none !important;background:#e9e9e9 !important;color:#555 !important;border:1px solid #ddd !important;cursor:pointer}
+.mode-bar button.active{background:#003399 !important;color:#fff !important;border-color:#003399 !important}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
@@ -52,92 +80,25 @@ tr.dup td:nth-child(6) input{background:#ffcc00 !important;font-weight:bold}
   <img src="logo.png" alt="Diamond Logo">
   <div class="header-text">
     <h1>PT DIAMOND COLD STORAGE</h1>
-    <p>Create Purchase Requisition - ME51N | HLM-ENG</p>
+    <p id="subTitle">Create Purchase Requisition - ME51N | HLM-ENG</p>
   </div>
 </div>
 
-<h3>Create Purchase Requisition</h3>
+<div class="mode-bar">
+  <button id="btnPR" class="active" onclick="setMode('PR')">📝 PR - ME51N</button>
+  <button id="btnIW32" onclick="setMode('IW32')">🔧 INPUT MATERIAL - IW32</button>
+</div>
+
+<!-- ================= PR - ME51N - PAKAI KODE YANG LU KIRIM TADI PERSIS ================= -->
+<div id="sectionPR">
+<h3>Create Purchase Requisition - ME51N</h3>
 <div class="wrap">
 <table id="prTable">
 <colgroup>
-<col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px">
-<col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px">
-<col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px">
-<col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px">
-<col style="width:80px"><col style="width:40px"><col style="width:60px">
+<col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px"><col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px"><col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px"><col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px"><col style="width:80px"><col style="width:40px"><col style="width:60px">
 </colgroup>
 <tr>
 <th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="10" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="20" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="30" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="40" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="50" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="60" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="70" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="80" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="90" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
-</tr>
-<tr>
-<td><button class="btn-del" onclick="hapus(this)">🗑️</button></td>
-<td><input readonly></td><td><input value="100" readonly></td><td><input readonly></td><td><input readonly></td>
-<td><input class="mat" oninput="isi(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>
-<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>
-<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>
 </tr>
 </table>
 </div>
@@ -147,338 +108,169 @@ tr.dup td:nth-child(6) input{background:#ffcc00 !important;font-weight:bold}
 - Kalau ada <b>Material yang sama 2x</b>, barisnya langsung jadi <b>KUNING</b> + tombol block-nya jadi <b>KUNING ⚠️ ADA DOUBLE</b><br>
 - Jangan copy dulu kalau masih kuning, benerin dulu yang double-nya / hapus salah satu
 </div>
-
-<div id="dupWarn" class="dup-warn"></div>
-
-<div class="block-box">
-<h4>📦 COPY PER BLOCK 10 BARIS BUAT SAP</h4>
-<div id="blocks"></div>
-<p style="font-size:12px;color:#555;margin:6px 0 0">Pencet Block 1 -> paste di SAP -> pencet Block 2 -> paste di SAP -> dst. Yang udah di-copy jadi MERAH + tombolnya jadi HIJAU.</p>
+<div id="dupWarnPR" class="dup-warn"></div>
+<div class="menu menu-block open" id="menu-block-pr">
+  <div class="menu-head" onclick="toggleMenu('menu-block-pr')"><span>📦 COPY PER BLOCK 10 BARIS BUAT SAP</span><span class="arrow">▼</span></div>
+  <div class="menu-body"><div id="blocksPR"></div><p style="font-size:12px;color:#555;margin:6px 0 0">Pencet Block 1 -> paste di SAP -> pencet Block 2 -> paste di SAP -> dst. Yang udah di-copy jadi MERAH + tombolnya jadi HIJAU.</p></div>
+</div>
+<p id="jmlPR" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
 
-<button class="orange" onclick="addRows(10)">+ Tambah 10 Baris (1 Block)</button>
-<button class="orange" onclick="addRows(100)">+ Tambah 100 Baris (10 Block)</button>
-<button class="blue" onclick="location.reload()">Refresh / Kosongin Lagi</button>
+<!-- ================= IW32 ================= -->
+<div id="sectionIW32" class="hidden">
+<h3>Input Material - IW32</h3>
+<div class="wrap">
+<table id="iwTable">
+<colgroup><col style="width:40px"><col style="width:60px"><col style="width:140px"><col style="width:200px"><col style="width:50px"><col style="width:90px"><col style="width:50px"><col style="width:45px"><col style="width:45px"><col style="width:65px"><col style="width:65px"><col style="width:60px"><col style="width:90px"><col style="width:110px"><col style="width:100px"></colgroup>
+<tr><th>Hapus</th><th>Item...</th><th>Component</th><th>Description</th><th>Lo...</th><th>Reqmt Qty</th><th>UM</th><th>IC</th><th>S...</th><th>SLoc ▼</th><th>Plnt</th><th>Act.</th><th>Batch ▼</th><th>Proc Category</th><th>Receipt</th></tr>
+</table>
+</div>
+<div class="tip"><b>ATURAN OTOMATIS:</b> SLoc ZZZZ -> Batch Z-SCRAP | SLoc SP01 / CH01 -> Batch Z-NEW<br><b>MENU DI BAWAH:</b> Klik judul menu-nya buat buka / tutup.</div>
+<div id="dupWarnIW" class="dup-warn"></div>
+<div class="menu menu-block open" id="menu-block-iw"><div class="menu-head" onclick="toggleMenu('menu-block-iw')"><span>📦 COPY PER BLOCK 10 BARIS BUAT SAP</span><span class="arrow">▼</span></div><div class="menu-body"><div id="blocksIW"></div></div></div>
+<div class="menu menu-batch" id="menu-batch"><div class="menu-head" onclick="toggleMenu('menu-batch')"><span>⚡ SET BATCH</span><span class="arrow">▼</span></div><div class="menu-body"><button class="btn-batch" onclick="setAllBatch('Z-NEW')">SET SEMUA JADI Z-NEW</button><button class="btn-batch" onclick="setAllBatch('Z-SCRAP')">SET SEMUA JADI Z-SCRAP</button><button class="btn-batch" style="background:#888" onclick="setAllBatch('')">SET SEMUA JADI KOSONG (BLANK)</button></div></div>
+<div class="menu menu-sloc" id="menu-sloc"><div class="menu-head" onclick="toggleMenu('menu-sloc')"><span>📍 SET SLOC (BATCH OTOMATIS NGIKUT)</span><span class="arrow">▼</span></div><div class="menu-body"><button class="btn-sloc" onclick="setAllSLoc('SP01')">SP01 -> BATCH JADI Z-NEW</button><button class="btn-sloc" onclick="setAllSLoc('ZZZZ')">ZZZZ -> BATCH JADI Z-SCRAP</button><button class="btn-sloc" onclick="setAllSLoc('CH01')">CH01 -> BATCH JADI Z-NEW</button></div></div>
+<div class="menu menu-receipt" id="menu-receipt"><div class="menu-head" onclick="toggleMenu('menu-receipt')"><span>👤 SET NAMA RECEIPT</span><span class="arrow">▼</span></div><div class="menu-body"><input id="receiptAll" placeholder="Tulis nama Receipt di sini, contoh: SORAYA" oninput="this.value=this.value.toUpperCase()" style="height:36px;font-size:14px;font-weight:bold;background:#fff;border:1px solid #ccc;border-radius:6px;padding:0 8px;width:100%;box-sizing:border-box"><button class="btn-receipt" onclick="setAllReceipt()">✅ ISI NAMA INI KE SEMUA BARIS YANG ADA COMPONENT-NYA</button><button class="btn-receipt" style="background:#888" onclick="clearAllReceipt()">🗑️ KOSONGIN SEMUA RECEIPT</button></div></div>
+<p id="jmlIW" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
+</div>
+
+<div class="sticky-bar">
+  <button class="orange" onclick="addRowsCurrent(10)">+ Tambah 10 Baris</button>
+  <button class="orange" onclick="addRowsCurrent(100)">+ Tambah 100 Baris</button>
+  <button class="blue" onclick="location.reload()">Refresh</button>
+</div>
 <p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
-<p id="jml" style="text-align:center;font-size:12px;color:#666">Total baris: 10</p>
 <script>
-var isDragging=false, startRow=null, lastRow=null, didDrag=false;
-function getDel(){
-  var d=new Date(); d.setMonth(d.getMonth()+2);
-  var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd;
-  var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm;
-  return dd+'.'+mm+'.'+d.getFullYear();
+var currentMode='PR';
+function setMode(m){
+  currentMode=m;
+  document.getElementById('btnPR').classList.toggle('active', m==='PR');
+  document.getElementById('btnIW32').classList.toggle('active', m==='IW32');
+  document.getElementById('sectionPR').classList.toggle('hidden', m!=='PR');
+  document.getElementById('sectionIW32').classList.toggle('hidden', m!=='IW32');
+  document.getElementById('subTitle').innerText = m==='PR' ? 'Create Purchase Requisition - ME51N | HLM-ENG' : 'Input Material - IW32 | Component Format | HLM-ENG';
+  document.title = m==='PR' ? 'Create Purchase Requisition - ME51N' : 'Input Material - IW32';
 }
-function cekIsiTracking(el){
-  if(el.value.trim()!==''){ el.classList.add('filled'); } else { el.classList.remove('filled'); }
-}
-// CEK DOUBLE MATERIAL - BARU
-function checkDup(){
-  var rows=document.querySelectorAll('#prTable tr');
-  var map={};
-  var dups={};
-  for(var i=1;i<rows.length;i++){
-    var inp=rows[i].querySelectorAll('input');
-    var mat=inp[4] ? inp[4].value.trim().toUpperCase() : '';
-    if(mat==='') continue;
-    if(map[mat]){ dups[mat]=true; }
-    else map[mat]=true;
-  }
+function toggleMenu(id){ var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function doCopy(text, okMsg){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ document.getElementById('msg').innerText=okMsg; }).catch(function(){ fallbackCopy(text, okMsg); }); } else { fallbackCopy(text, okMsg); } }
+function fallbackCopy(text, okMsg){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); document.getElementById('msg').innerText=okMsg; }catch(e){ alert('Copy gagal bro'); } document.body.removeChild(ta); }
+
+/* ================= PR - ME51N - LOGIC DARI KODE LU PERSIS ================= */
+var isDraggingPR=false, startRowPR=null, lastRowPR=null, didDragPR=false;
+function getDelPR(){ var d=new Date(); d.setMonth(d.getMonth()+2); var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd; var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm; return dd+'.'+mm+'.'+d.getFullYear(); }
+function cekIsiTracking(el){ if(el.value.trim()!==''){ el.classList.add('filled'); } else { el.classList.remove('filled'); } }
+function checkDupPR(){
+  var rows=document.querySelectorAll('#prTable tr'); var map={}, dups={};
+  for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); var mat=inp[4] ? inp[4].value.trim().toUpperCase() : ''; if(mat==='') continue; if(map[mat]) dups[mat]=true; else map[mat]=true; }
   var dupList=[];
-  for(var i2=1;i2<rows.length;i2++){
-    var inp2=rows[i2].querySelectorAll('input');
-    var mat2=inp2[4] ? inp2[4].value.trim().toUpperCase() : '';
-    if(mat2 && dups[mat2]){
-      rows[i2].classList.add('dup');
-      if(dupList.indexOf(mat2)===-1) dupList.push(mat2);
-    } else {
-      rows[i2].classList.remove('dup');
-    }
-  }
-  var warn=document.getElementById('dupWarn');
-  if(dupList.length>0){
-    warn.style.display='block';
-    warn.innerHTML='⚠️ ADA MATERIAL DOUBLE ('+dupList.length+' jenis): '+dupList.join(', ')+' — Baris kuning itu yang double. Hapus / ganti salah satu dulu sebelum copy ke SAP!';
-  } else {
-    warn.style.display='none';
-    warn.innerHTML='';
-  }
-  return dups;
+  for(var i2=1;i2<rows.length;i2++){ var inp2=rows[i2].querySelectorAll('input'); var mat2=inp2[4] ? inp2[4].value.trim().toUpperCase() : ''; if(mat2 && dups[mat2]){ rows[i2].classList.add('dup'); if(dupList.indexOf(mat2)===-1) dupList.push(mat2); } else { rows[i2].classList.remove('dup'); } }
+  var warn=document.getElementById('dupWarnPR');
+  if(dupList.length>0){ warn.style.display='block'; warn.innerHTML='⚠️ ADA MATERIAL DOUBLE ('+dupList.length+' jenis): '+dupList.join(', ')+' — Baris kuning itu yang double. Hapus / ganti salah satu dulu sebelum copy ke SAP!'; } else { warn.style.display='none'; warn.innerHTML=''; }
 }
-function isi(el){
-  var tr=el.parentNode.parentNode;
-  tr.classList.remove('copied');
-  var del=tr.querySelector('.deldate');
-  var pl=tr.querySelector('.plant');
-  var sl=tr.querySelector('.storloc');
-  var rq=tr.querySelector('.req');
-  var po=tr.querySelector('.porg');
-  if(el.value.trim().length>0){
-    del.value=getDel(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG';
-    var table=document.getElementById('prTable');
-    var rows=table.querySelectorAll('tr');
-    if(tr===rows[rows.length-1]){addRows(1);}
-  } else {
-    del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value='';
-  }
-  updateJml();
+function isiPR(el){
+  var tr=el.closest('tr'); tr.classList.remove('copied');
+  var del=tr.querySelector('.deldate'); var pl=tr.querySelector('.plant'); var sl=tr.querySelector('.storloc'); var rq=tr.querySelector('.req'); var po=tr.querySelector('.porg');
+  if(el.value.trim().length>0){ del.value=getDelPR(); pl.value='DCS HALMAHERA'; sl.value='SP01'; rq.value='HLM-ENG'; po.value='DIAG'; var rows=document.querySelectorAll('#prTable tr'); if(tr===rows[rows.length-1]) addRowsPR(1); }
+  else { del.value=''; pl.value=''; sl.value=''; rq.value=''; po.value=''; }
+  updateJmlPR();
 }
-function hapus(btn){
-  var tr=btn.parentNode.parentNode;
-  tr.remove();
-  var rows=document.querySelectorAll('#prTable tr');
-  for(var i=1;i<rows.length;i++){
-    var inp=rows[i].querySelectorAll('input');
-    if(inp[1]) inp[1].value = i*10;
-  }
-  updateJml();
+function hapusPR(btn){ btn.closest('tr').remove(); var rows=document.querySelectorAll('#prTable tr'); for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[1]) inp[1].value=i*10; } updateJmlPR(); }
+function makePRRow(itemNo){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><button class="btn-del" onclick="hapusPR(this)">🗑️</button></td>'
+  +'<td><input readonly></td><td><input value="'+itemNo+'" readonly></td><td><input readonly></td><td><input readonly></td>'
+  +'<td><input class="mat" oninput="isiPR(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>'
+  +'<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>'
+  +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
+  return tr;
 }
-function addRows(n){
-  var table=document.getElementById('prTable');
-  for(var k=0;k<n;k++){
-    var rows=table.querySelectorAll('tr');
-    var last=rows[rows.length-1];
-    var clone=last.cloneNode(true);
-    var inputs=clone.querySelectorAll('input');
-    var lastItem=parseInt(last.querySelectorAll('input')[1].value)||0;
-    for(var i=0;i<inputs.length;i++){inputs[i].value='';}
-    inputs[1].value=lastItem+10;
-    inputs[4].setAttribute('oninput','isi(this)');
-    var track=clone.querySelector('.tracking');
-    if(track){ track.setAttribute('oninput','cekIsiTracking(this)'); track.classList.remove('filled'); }
-    clone.classList.remove('selected');
-    clone.classList.remove('copied');
-    clone.classList.remove('dup');
-    table.appendChild(clone);
-  }
-  updateJml();
+function addRowsPR(n){ var table=document.getElementById('prTable'); var cur=table.querySelectorAll('tr').length-1; for(var k=0;k<n;k++){ table.appendChild(makePRRow(String((cur+k+1)*10))); } updateJmlPR(); }
+function updateJmlPR(){ var rows=document.querySelectorAll('#prTable tr').length-1; document.getElementById('jmlPR').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris'; markBlocksPR(); checkDupPR(); renderBlocksPR(); }
+function markBlocksPR(){ var rows=document.querySelectorAll('#prTable tr'); for(var i=1;i<rows.length;i++){ rows[i].classList.remove('block-end','block-1','block-2'); var bi=Math.floor((i-1)/10); if(bi%2===0) rows[i].classList.add('block-1'); else rows[i].classList.add('block-2'); if(i%10===0) rows[i].classList.add('block-end'); } }
+function getRowTextPR(tr){ var inputs=tr.querySelectorAll('input'); var vals=[]; for(var j=4;j<inputs.length;j++){ vals.push(inputs[j].value); } return vals.join('\t'); }
+function clearSelectPR(){ document.querySelectorAll('#prTable tr.selected').forEach(function(r){r.classList.remove('selected');}); }
+function selectRangePR(a,b){ var rows=document.querySelectorAll('#prTable tr'); var s=Math.min(a,b), e=Math.max(a,b); clearSelectPR(); for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); } }
+function copySelectedPR(){
+  var sel=document.querySelectorAll('#prTable tr.selected'); if(sel.length===0) return false;
+  if(sel.length>10){ alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja.'); sel=Array.prototype.slice.call(sel,0,10); }
+  var lines=[], copied=[];
+  for(var i=0;i<sel.length;i++){ var inp=sel[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!==''){ lines.push(getRowTextPR(sel[i])); copied.push(sel[i]); } }
+  if(lines.length===0) return false;
+  doCopy(lines.join('\n'), 'Berhasil copy '+lines.length+' baris! Udah jadi MERAH.');
+  copied.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); }); renderBlocksPR(); return true;
 }
-function updateJml(){
-  var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
-  document.getElementById('jml').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris';
-  markBlocks();
-  checkDup();
-  renderBlocks();
-}
-function markBlocks(){
-  var rows=document.querySelectorAll('#prTable tr');
-  for(var i=1;i<rows.length;i++){
-    rows[i].classList.remove('block-end','block-1','block-2');
-    var blockIdx=Math.floor((i-1)/10);
-    if(blockIdx%2===0) rows[i].classList.add('block-1'); else rows[i].classList.add('block-2');
-    if(i%10===0) rows[i].classList.add('block-end');
-  }
-}
-function getRowText(tr){
-  var inputs=tr.querySelectorAll('input');
-  var vals=[];
-  for(var j=4;j<inputs.length;j++){vals.push(inputs[j].value);}
-  return vals.join('\t');
-}
-function clearSelect(){
-  document.querySelectorAll('#prTable tr.selected').forEach(function(r){r.classList.remove('selected');});
-}
-function selectRange(a,b){
-  var rows=document.querySelectorAll('#prTable tr');
-  var s=Math.min(a,b), e=Math.max(a,b);
-  clearSelect();
-  for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); }
-}
-function copySelected(){
-  var sel=document.querySelectorAll('#prTable tr.selected');
-  if(sel.length>10){
-    alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja.');
-    var lines=[];
-    var copiedRows=[];
-    for(var i=0;i<10;i++){
-      var tr=sel[i];
-      var inputs=tr.querySelectorAll('input');
-      if(inputs[4] && inputs[4].value.trim()!==''){ lines.push(getRowText(tr)); copiedRows.push(tr); }
-    }
-    if(lines.length===0) return false;
-    navigator.clipboard.writeText(lines.join('\n')).then(function(){
-      document.getElementById('msg').innerText='Berhasil copy 10 baris (Block) ! Udah jadi MERAH.';
-      copiedRows.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
-      renderBlocks();
-    });
-    return true;
-  }
-  var lines2=[];
-  var copiedRows2=[];
-  for(var i2=0;i2<sel.length;i2++){
-    var tr2=sel[i2];
-    var inputs2=tr2.querySelectorAll('input');
-    if(inputs2[4] && inputs2[4].value.trim()!==''){ lines2.push(getRowText(tr2)); copiedRows2.push(tr2); }
-  }
-  if(lines2.length==0) return false;
-  navigator.clipboard.writeText(lines2.join('\n')).then(function(){
-    document.getElementById('msg').innerText='Berhasil copy '+lines2.length+' baris! Udah jadi MERAH.';
-    copiedRows2.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); });
-    renderBlocks();
-  });
-  return true;
-}
-function copyBlock(blockIdx){
-  var rows=document.querySelectorAll('#prTable tr');
-  var start = 1 + blockIdx*10;
-  var end = Math.min(start+9, rows.length-1);
-  // Cek dulu kalau di block ini ada double, kasih peringatan tapi tetep boleh copy kalau lu yakin
-  var hasDup=false;
-  for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; }
-  if(hasDup){
-    if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA MATERIAL DOUBLE (KUNING) !\n\nTetep copy juga? Kalau double, di SAP bisa error / kehitung 2x.\n\nPencet OK kalau mau tetep copy, Cancel kalau mau benerin dulu.')) return;
-  }
-  var lines=[];
-  var copiedRows=[];
-  for(var i=start;i<=end;i++){
-    var inputs=rows[i].querySelectorAll('input');
-    if(inputs[4] && inputs[4].value.trim()!==''){ lines.push(getRowText(rows[i])); copiedRows.push(rows[i]); }
-  }
+function copyBlockPR(blockIdx){
+  var rows=document.querySelectorAll('#prTable tr'); var start=1+blockIdx*10; var end=Math.min(start+9, rows.length-1); var hasDup=false; for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; }
+  if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA MATERIAL DOUBLE (KUNING) !\n\nTetep copy juga? OK = tetep copy, Cancel = benerin dulu.')) return; }
+  var lines=[], copied=[];
+  for(var i=start;i<=end;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!==''){ lines.push(getRowTextPR(rows[i])); copied.push(rows[i]); } }
   if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro, isi Material dulu'); return; }
-  navigator.clipboard.writeText(lines.join('\n')).then(function(){
-    var itemAwal = rows[start].querySelectorAll('input')[1].value;
-    var itemAkhir = rows[start+lines.length-1].querySelectorAll('input')[1].value;
-    document.getElementById('msg').innerText='✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris (Item '+itemAwal+' - '+itemAkhir+') ! Paste di SAP sekarang.';
-    copiedRows.forEach(function(tr){ tr.classList.add('copied'); });
-    var btn=document.getElementById('btn-block-'+blockIdx);
-    if(btn) btn.classList.add('done');
-    document.querySelectorAll('.btn-block').forEach(function(b){b.classList.remove('active');});
-    if(btn) btn.classList.add('active');
-    var nextBtn=document.getElementById('btn-block-'+(blockIdx+1));
-    if(nextBtn) nextBtn.scrollIntoView({behavior:'smooth',block:'center'});
-  });
+  doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris! Paste di SAP sekarang.');
+  copied.forEach(function(tr){ tr.classList.add('copied'); });
+  var btn=document.getElementById('btn-block-pr-'+blockIdx); if(btn){ btn.classList.add('done'); document.querySelectorAll('#blocksPR .btn-block').forEach(function(b){b.classList.remove('active');}); btn.classList.add('active'); var nb=document.getElementById('btn-block-pr-'+(blockIdx+1)); if(nb) nb.scrollIntoView({behavior:'smooth',block:'center'}); }
 }
-function renderBlocks(){
-  var rows=document.querySelectorAll('#prTable tr');
-  var totalData=0;
-  for(var i=1;i<rows.length;i++){
-    var inp=rows[i].querySelectorAll('input');
-    if(inp[4] && inp[4].value.trim()!=='') totalData++;
-  }
-  if(totalData===0){
-    document.getElementById('blocks').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Material dulu, nanti tombol block-nya muncul sendiri.</p>';
-    return;
-  }
-  var totalBlocks=Math.ceil(totalData/10);
-  var html='';
-  for(var b=0;b<totalBlocks;b++){
-    var s=1+b*10;
-    var e=Math.min(s+9, rows.length-1);
-    var itemAwal=rows[s].querySelectorAll('input')[1].value;
-    var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value;
-    var cnt=0, allCopied=true, hasDup=false;
-    for(var k=s;k<=e;k++){
-      var ii=rows[k].querySelectorAll('input');
-      if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; }
-      if(rows[k].classList.contains('dup')) hasDup=true;
-    }
-    if(cnt===0) continue;
-    var cls='btn-block';
-    var label='📋 COPY';
-    if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; }
-    else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; }
-    html+='<button id="btn-block-'+b+'" class="'+cls+'" onclick="copyBlock('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>';
-  }
-  document.getElementById('blocks').innerHTML=html;
+function renderBlocksPR(){
+  var rows=document.querySelectorAll('#prTable tr'); var total=0;
+  for(var i=1;i<rows.length;i++){ var inp=rows[i].querySelectorAll('input'); if(inp[4] && inp[4].value.trim()!=='') total++; }
+  if(total===0){ document.getElementById('blocksPR').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Material dulu, nanti tombol block-nya muncul sendiri.</p>'; return; }
+  var html=''; var totalBlocks=Math.ceil(total/10);
+  for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var e=Math.min(s+9, rows.length-1); var itemAwal=rows[s].querySelectorAll('input')[1].value; var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=e;k++){ var ii=rows[k].querySelectorAll('input'); if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button id="btn-block-pr-'+b+'" class="'+cls+'" onclick="copyBlockPR('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>'; }
+  document.getElementById('blocksPR').innerHTML=html;
 }
-function handlePaste(e){
-  var target=e.target;
-  if(!target || target.tagName!=='INPUT') return;
-  var text=(e.clipboardData || window.clipboardData).getData('text');
-  if(!text) return;
-  if(text.indexOf('\n')===-1 && text.indexOf('\t')===-1 && text.indexOf('\r')===-1) return;
-  e.preventDefault();
-  var startTr=target.closest('tr');
-  var startInputs=startTr.querySelectorAll('input');
-  var startCol=-1;
-  for(var i=0;i<startInputs.length;i++){ if(startInputs[i]===target) startCol=i; }
-  var lines=text.replace(/\r/g,'').split('\n');
-  while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop();
-  var table=document.getElementById('prTable');
-  var needRows = startTr.rowIndex + lines.length - 1;
-  var currentRows = table.querySelectorAll('tr').length - 1;
-  if(needRows > currentRows){ addRows(needRows - currentRows + 1); }
+function handlePastePR(e){
+  var target=e.target; if(!target || target.tagName!=='INPUT') return; var text=(e.clipboardData || window.clipboardData).getData('text'); if(!text) return; if(text.indexOf('\n')===-1 && text.indexOf('\t')===-1 && text.indexOf('\r')===-1) return; e.preventDefault();
+  var startTr=target.closest('tr'); var startInputs=startTr.querySelectorAll('input'); var startCol=-1; for(var i=0;i<startInputs.length;i++){ if(startInputs[i]===target) startCol=i; }
+  var lines=text.replace(/\r/g,'').split('\n'); while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop();
+  var table=document.getElementById('prTable'); var need=startTr.rowIndex+lines.length-1; var cur=table.querySelectorAll('tr').length-1; if(need>cur) addRowsPR(need-cur+1);
   var allRows=table.querySelectorAll('tr');
-  for(var r=0;r<lines.length;r++){
-    var row=allRows[startTr.rowIndex + r];
-    if(!row) continue;
-    var inputs=row.querySelectorAll('input');
-    var cols=lines[r].split('\t');
-    for(var c=0;c<cols.length;c++){
-      var colIdx=startCol + c;
-      if(colIdx < inputs.length){
-        if(inputs[colIdx].readOnly && colIdx!==4) continue;
-        inputs[colIdx].value=cols[c].trim();
-        if(inputs[colIdx].classList.contains('tracking')) cekIsiTracking(inputs[colIdx]);
-        if(colIdx===4) isi(inputs[colIdx]);
-      }
-    }
-  }
-  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus! Otomatis kebagi jadi '+Math.ceil(lines.length/10)+' Block @10.';
-  updateJml();
+  for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=row.querySelectorAll('input'); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==4) continue; inputs[colIdx].value=cols[c].trim(); if(inputs[colIdx].classList.contains('tracking')) cekIsiTracking(inputs[colIdx]); if(colIdx===4) isiPR(inputs[colIdx]); } } }
+  document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus! Otomatis kebagi jadi '+Math.ceil(lines.length/10)+' Block @10.'; updateJmlPR();
 }
+
+/* ================= IW32 ================= */
+var lastReceipt='', lastBatch='Z-NEW', lastSLoc='SP01';
+function FIW(tr){ return tr.querySelectorAll('input,select'); }
+function batchDariSLoc(s){ if(s==='ZZZZ') return 'Z-SCRAP'; return 'Z-NEW'; }
+function checkDupIW(){ var rows=document.querySelectorAll('#iwTable tr'); var map={}, dups={}; for(var i=1;i<rows.length;i++){ var v=FIW(rows[i])[1] ? FIW(rows[i])[1].value.trim().toUpperCase() : ''; if(v==='') continue; if(map[v]) dups[v]=true; else map[v]=true; } var list=[]; for(var i2=1;i2<rows.length;i2++){ var c=FIW(rows[i2])[1] ? FIW(rows[i2])[1].value.trim().toUpperCase() : ''; if(c && dups[c]){ rows[i2].classList.add('dup'); if(list.indexOf(c)===-1) list.push(c); } else rows[i2].classList.remove('dup'); } var w=document.getElementById('dupWarnIW'); if(list.length>0){ w.style.display='block'; w.innerHTML='⚠️ ADA COMPONENT DOUBLE ('+list.length+' jenis): '+list.join(', '); } else { w.style.display='none'; w.innerHTML=''; } }
+function isiReceipt(el){ var v=el.value.toUpperCase(); el.value=v; if(v.trim()==='') return; lastReceipt=v; document.getElementById('receiptAll').value=v; var tr=el.closest('tr'); var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[13]) FIW(rs[i])[13].value=v; } tr.classList.remove('copied'); }
+function isiBatch(el){ var v=el.value; lastBatch=v; var tr=el.closest('tr'); var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[11]) FIW(rs[i])[11].value=v; } tr.classList.remove('copied'); }
+function isiSLoc(el){ var v=el.value; lastSLoc=v; var ab=batchDariSLoc(v); lastBatch=ab; var tr=el.closest('tr'); if(FIW(tr)[11]) FIW(tr)[11].value=ab; var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[8]) FIW(rs[i])[8].value=v; if(FIW(rs[i])[11]) FIW(rs[i])[11].value=ab; } tr.classList.remove('copied'); }
+function setAllReceipt(){ var v=document.getElementById('receiptAll').value.trim().toUpperCase(); if(v===''){ alert('Tulis nama Receipt dulu coy'); return; } lastReceipt=v; var rows=document.querySelectorAll('#iwTable tr'); var c=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!==''){ FIW(rows[i])[13].value=v; c++; } } document.getElementById('msg').innerText='✅ '+c+' baris Receipt jadi '+v; }
+function clearAllReceipt(){ lastReceipt=''; document.getElementById('receiptAll').value=''; var rows=document.querySelectorAll('#iwTable tr'); for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[13]) FIW(rows[i])[13].value=''; } }
+function isiIW(el){ var tr=el.closest('tr'); tr.classList.remove('copied'); var inp=FIW(tr); if(el.value.trim().length>0){ inp[6].value='L'; inp[7].value=''; inp[9].value='2111'; inp[10].value='0010'; if(inp[8] && inp[8].value!==''){ var b=batchDariSLoc(inp[8].value); if(inp[11]) inp[11].value=b; lastBatch=b; } else if(inp[11] && inp[11].value==='' && lastBatch!==''){ inp[11].value=lastBatch; } if(inp[13] && inp[13].value.trim()==='' && lastReceipt!==''){ inp[13].value=lastReceipt; } var rows=document.querySelectorAll('#iwTable tr'); if(tr===rows[rows.length-1]) addRowsIW(1); } else { inp[6].value=''; inp[7].value=''; inp[9].value=''; inp[10].value=''; } updateJmlIW(); }
+function setAllSLoc(v){ lastSLoc=v; var ab=batchDariSLoc(v); lastBatch=ab; var rows=document.querySelectorAll('#iwTable tr'); var c=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!==''){ FIW(rows[i])[8].value=v; FIW(rows[i])[11].value=ab; c++; } } document.getElementById('msg').innerText='✅ '+c+' baris SLoc jadi '+v+' dan Batch jadi '+ab; }
+function setAllBatch(v){ lastBatch=v; var rows=document.querySelectorAll('#iwTable tr'); var c=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!==''){ FIW(rows[i])[11].value=v; c++; } } document.getElementById('msg').innerText='✅ '+c+' baris Batch jadi '+(v===''?'KOSONG':v); }
+function makeIWRow(itemNo){ var tr=document.createElement('tr'); tr.innerHTML='<td><button class="btn-del" onclick="hapusIW(this)">🗑️</button></td><td class="item-col"><input value="'+itemNo+'" readonly tabindex="-1"></td><td><input class="comp" oninput="isiIW(this)" placeholder="Ketik / Paste Component"></td><td><input placeholder="Description"></td><td><input placeholder="📎"></td><td><input placeholder="Qty"></td><td><input placeholder="UM"></td><td><input class="auto" readonly></td><td><input></td><td><select class="sloc" onchange="isiSLoc(this)"><option value="SP01">SP01</option><option value="ZZZZ">ZZZZ</option><option value="CH01">CH01</option></select></td><td><input class="auto" readonly></td><td><input class="auto" readonly></td><td><select class="batch" onchange="isiBatch(this)"><option value=""></option><option value="Z-NEW">Z-NEW</option><option value="Z-SCRAP">Z-SCRAP</option></select></td><td><input></td><td><input class="receipt" oninput="isiReceipt(this)" placeholder="Nama Receipt"></td>'; return tr; }
+function addRowsIW(n){ var table=document.getElementById('iwTable'); var cur=table.querySelectorAll('tr').length-1; for(var k=0;k<n;k++){ var tr=makeIWRow(String((cur+k+1)*10).padStart(4,'0')); table.appendChild(tr); if(lastSLoc!=='') FIW(tr)[8].value=lastSLoc; if(lastBatch!=='') FIW(tr)[11].value=lastBatch; if(lastReceipt!=='') FIW(tr)[13].value=lastReceipt; } updateJmlIW(); }
+function hapusIW(btn){ btn.closest('tr').remove(); var rows=document.querySelectorAll('#iwTable tr'); for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[0]) FIW(rows[i])[0].value=String(i*10).padStart(4,'0'); } updateJmlIW(); }
+function updateJmlIW(){ var rows=document.querySelectorAll('#iwTable tr').length-1; document.getElementById('jmlIW').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris'; var rs=document.querySelectorAll('#iwTable tr'); for(var i=1;i<rs.length;i++){ rs[i].classList.remove('block-end','block-1','block-2'); var bi=Math.floor((i-1)/10); if(bi%2===0) rs[i].classList.add('block-1'); else rs[i].classList.add('block-2'); if(i%10===0) rs[i].classList.add('block-end'); } checkDupIW(); renderBlocksIW(); }
+function getRowTextIW(tr){ var inputs=FIW(tr); var vals=[]; for(var j=1;j<inputs.length;j++){ vals.push(inputs[j].value); } return vals.join('\t'); }
+function copyBlockIW(blockIdx){ var rows=document.querySelectorAll('#iwTable tr'); var start=1+blockIdx*10; var end=Math.min(start+9, rows.length-1); var hasDup=false; for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; } if(hasDup){ if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA COMPONENT DOUBLE (KUNING) !\nTetep copy juga?')) return; } var lines=[], copied=[]; for(var i=start;i<=end;i++){ var inp=FIW(rows[i]); if(inp[1] && inp[1].value.trim()!==''){ lines.push(getRowTextIW(rows[i])); copied.push(rows[i]); } } if(lines.length==0){ alert('Block '+(blockIdx+1)+' masih kosong bro'); return; } doCopy(lines.join('\n'), '✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris! Paste di SAP sekarang.'); copied.forEach(function(tr){ tr.classList.add('copied'); }); renderBlocksIW(); }
+function renderBlocksIW(){ var rows=document.querySelectorAll('#iwTable tr'); var total=0; for(var i=1;i<rows.length;i++){ if(FIW(rows[i])[1] && FIW(rows[i])[1].value.trim()!=='') total++; } if(total===0){ document.getElementById('blocksIW').innerHTML='<p style="color:#888;font-size:13px">Belum ada data. Isi / paste Component dulu.</p>'; return; } var html=''; var totalBlocks=Math.ceil(total/10); for(var b=0;b<totalBlocks;b++){ var s=1+b*10; var cnt=0, allCopied=true, hasDup=false; for(var k=s;k<=Math.min(s+9, rows.length-1);k++){ var ii=FIW(rows[k]); if(ii[1] && ii[1].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; } if(rows[k].classList.contains('dup')) hasDup=true; } if(cnt===0) continue; var cls='btn-block'; var label='📋 COPY'; if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; } else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; } html+='<button class="'+cls+'" onclick="copyBlockIW('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris</button>'; } document.getElementById('blocksIW').innerHTML=html; }
+function handlePasteIW(e){ var target=e.target; if(!target || (target.tagName!=='INPUT' && target.tagName!=='SELECT')) return; var text=(e.clipboardData || window.clipboardData).getData('text'); if(!text) return; if(text.indexOf('\n')===-1 && text.indexOf('\t')===-1 && text.indexOf('\r')===-1) return; e.preventDefault(); var startTr=target.closest('tr'); var startInputs=FIW(startTr); var startCol=-1; for(var i=0;i<startInputs.length;i++){ if(startInputs[i]===target) startCol=i; } var lines=text.replace(/\r/g,'').split('\n'); while(lines.length>0 && lines[lines.length-1].trim()==='') lines.pop(); var table=document.getElementById('iwTable'); var need=startTr.rowIndex+lines.length-1; var cur=table.querySelectorAll('tr').length-1; if(need>cur) addRowsIW(need-cur+1); var allRows=table.querySelectorAll('tr'); for(var r=0;r<lines.length;r++){ var row=allRows[startTr.rowIndex+r]; if(!row) continue; var inputs=FIW(row); var cols=lines[r].split('\t'); for(var c=0;c<cols.length;c++){ var colIdx=startCol+c; if(colIdx<inputs.length){ if(inputs[colIdx].readOnly && colIdx!==1) continue; inputs[colIdx].value=cols[c].trim(); if(colIdx===1) isiIW(inputs[colIdx]); if(colIdx===8 && cols[c].trim()!==''){ lastSLoc=cols[c].trim(); lastBatch=batchDariSLoc(cols[c].trim()); } if(colIdx===11 && cols[c].trim()!==''){ lastBatch=cols[c].trim(); } if(colIdx===13 && cols[c].trim()!==''){ lastReceipt=cols[c].trim().toUpperCase(); } } } } document.getElementById('msg').innerText='Berhasil paste '+lines.length+' baris sekaligus!'; updateJmlIW(); }
+
+function addRowsCurrent(n){ if(currentMode==='PR') addRowsPR(n); else addRowsIW(n); }
+var isDraggingIW=false, startRowIW=null, lastRowIW=null, didDragIW=false;
+function clearSelectIW(){ document.querySelectorAll('#iwTable tr.selected').forEach(function(r){r.classList.remove('selected');}); }
+function selectRangeIW(a,b){ var rows=document.querySelectorAll('#iwTable tr'); var s=Math.min(a,b), e=Math.max(a,b); clearSelectIW(); for(var i=s;i<=e;i++){ if(rows[i]) rows[i].classList.add('selected'); } }
+function copySelectedIW(){ var sel=document.querySelectorAll('#iwTable tr.selected'); if(sel.length===0) return false; if(sel.length>10){ alert('Maksimal 10 baris!'); sel=Array.prototype.slice.call(sel,0,10); } var lines=[], copied=[]; for(var i=0;i<sel.length;i++){ var inp=FIW(sel[i]); if(inp[1] && inp[1].value.trim()!==''){ lines.push(getRowTextIW(sel[i])); copied.push(sel[i]); } } if(lines.length===0) return false; doCopy(lines.join('\n'), 'Berhasil copy '+lines.length+' baris!'); copied.forEach(function(tr){ tr.classList.remove('selected'); tr.classList.add('copied'); }); renderBlocksIW(); return true; }
+
 document.addEventListener('DOMContentLoaded', function(){
-  var table=document.getElementById('prTable');
-  table.addEventListener('paste', handlePaste);
-  // Cek double juga pas ngetik manual
-  table.addEventListener('input', function(e){
-    if(e.target.classList.contains('mat')){ checkDup(); renderBlocks(); }
-  });
-  table.addEventListener('mousedown', function(e){
-    var td=e.target.closest('td');
-    if(!td || td.cellIndex!==5) return;
-    var tr=td.parentNode;
-    if(!tr || tr.rowIndex===0) return;
-    isDragging=true; didDrag=false;
-    startRow=tr.rowIndex; lastRow=startRow;
-  });
-  table.addEventListener('mousemove', function(e){
-    if(!isDragging) return;
-    var td=e.target.closest('td');
-    if(!td || td.cellIndex!==5) return;
-    var tr=td.parentNode;
-    if(!tr || tr.rowIndex===0) return;
-    if(tr.rowIndex!==startRow){
-      didDrag=true;
-      if(document.activeElement) document.activeElement.blur();
-      window.getSelection().removeAllRanges();
-      e.preventDefault();
-    }
-    lastRow=tr.rowIndex;
-    selectRange(startRow, lastRow);
-  });
-  document.addEventListener('mouseup', function(){
-    if(isDragging){
-      isDragging=false;
-      if(!didDrag){ clearSelect(); }
-      else { copySelected(); }
-    }
-  });
-  table.addEventListener('dblclick', function(e){
-    var td=e.target.closest('td');
-    if(!td || td.cellIndex!==5) return;
-    var tr=td.parentNode;
-    if(!tr || tr.rowIndex===0) return;
-    window.getSelection().removeAllRanges();
-    clearSelect();
-    tr.classList.add('selected');
-    copySelected();
-  });
-  document.addEventListener('keydown', function(e){
-    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='c'){
-      var sel=document.querySelectorAll('#prTable tr.selected');
-      if(sel.length>0){
-        e.preventDefault();
-        e.stopPropagation();
-        window.getSelection().removeAllRanges();
-        copySelected();
-      }
-    }
-  }, true);
-  document.addEventListener('mousedown', function(e){
-    if(!e.target.closest('#prTable')){ clearSelect(); }
-  });
-  updateJml();
+  var prTable=document.getElementById('prTable'); var iwTable=document.getElementById('iwTable');
+  prTable.addEventListener('paste', handlePastePR);
+  iwTable.addEventListener('paste', handlePasteIW);
+  prTable.addEventListener('input', function(e){ if(e.target.classList.contains('mat')){ checkDupPR(); renderBlocksPR(); } });
+  iwTable.addEventListener('input', function(e){ if(e.target.classList.contains('comp')){ checkDupIW(); renderBlocksIW(); } });
+  prTable.addEventListener('mousedown', function(e){ var td=e.target.closest('td'); if(!td || td.cellIndex!==5) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; isDraggingPR=true; didDragPR=false; startRowPR=tr.rowIndex; lastRowPR=startRowPR; });
+  prTable.addEventListener('mousemove', function(e){ if(!isDraggingPR) return; var td=e.target.closest('td'); if(!td || td.cellIndex!==5) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; if(tr.rowIndex!==startRowPR){ didDragPR=true; if(document.activeElement) document.activeElement.blur(); window.getSelection().removeAllRanges(); e.preventDefault(); } lastRowPR=tr.rowIndex; selectRangePR(startRowPR, lastRowPR); });
+  document.addEventListener('mouseup', function(){ if(isDraggingPR){ isDraggingPR=false; if(!didDragPR){ clearSelectPR(); } else { copySelectedPR(); } } if(isDraggingIW){ isDraggingIW=false; if(!didDragIW){ clearSelectIW(); } else { copySelectedIW(); } } });
+  prTable.addEventListener('dblclick', function(e){ var td=e.target.closest('td'); if(!td || td.cellIndex!==5) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; window.getSelection().removeAllRanges(); clearSelectPR(); tr.classList.add('selected'); copySelectedPR(); });
+  iwTable.addEventListener('mousedown', function(e){ var td=e.target.closest('td'); if(!td || td.cellIndex!==2) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; isDraggingIW=true; didDragIW=false; startRowIW=tr.rowIndex; lastRowIW=startRowIW; });
+  iwTable.addEventListener('mousemove', function(e){ if(!isDraggingIW) return; var td=e.target.closest('td'); if(!td || td.cellIndex!==2) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; if(tr.rowIndex!==startRowIW){ didDragIW=true; if(document.activeElement) document.activeElement.blur(); window.getSelection().removeAllRanges(); e.preventDefault(); } lastRowIW=tr.rowIndex; selectRangeIW(startRowIW, lastRowIW); });
+  iwTable.addEventListener('dblclick', function(e){ var td=e.target.closest('td'); if(!td || td.cellIndex!==2) return; var tr=td.parentNode; if(!tr || tr.rowIndex===0) return; window.getSelection().removeAllRanges(); clearSelectIW(); tr.classList.add('selected'); copySelectedIW(); });
+  document.addEventListener('keydown', function(e){ if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='c'){ var selPR=document.querySelectorAll('#prTable tr.selected'); var selIW=document.querySelectorAll('#iwTable tr.selected'); if(selPR.length>0 || selIW.length>0){ e.preventDefault(); e.stopPropagation(); window.getSelection().removeAllRanges(); if(selPR.length>0) copySelectedPR(); else copySelectedIW(); } } }, true);
+  document.addEventListener('mousedown', function(e){ if(!e.target.closest('table')){ clearSelectPR(); clearSelectIW(); } });
+  addRowsPR(10); addRowsIW(10); updateJmlPR(); updateJmlIW();
 });
 </script>
 </body>
