@@ -23,10 +23,14 @@ tr.selected td:nth-child(n+6){outline:2px solid #007bff;outline-offset:-2px}
 tr.selected td:nth-child(n+6) input{background:#dbeeff !important}
 tr.copied td:nth-child(n+6) input{background:#ffcccc !important}
 tr.copied td:nth-child(n+6){background:#ffcccc}
-/* PEMBATAS BLOCK 10 BARIS */
 tr.block-end td{border-bottom:3px solid #003399 !important}
 tr.block-1 td:nth-child(n+6){background:#f0f8ff}
 tr.block-2 td:nth-child(n+6){background:#fffaf0}
+/* DOUBLE MATERIAL - KUNING */
+tr.dup td{border:2px solid #ffcc00 !important}
+tr.dup td:nth-child(n+6){background:#fff176 !important}
+tr.dup td:nth-child(n+6) input{background:#fff176 !important}
+tr.dup td:nth-child(6) input{background:#ffcc00 !important;font-weight:bold}
 .tip{font-size:12px;color:#555;background:#f2f2f2;padding:8px;border-radius:6px;margin-top:8px}
 .header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #003399;padding:6px 4px;margin-bottom:6px}
 .header img{width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff}
@@ -39,6 +43,8 @@ tr.block-2 td:nth-child(n+6){background:#fffaf0}
 .btn-block{background:#003399;color:#fff;padding:10px;margin:4px 0;font-size:13px}
 .btn-block.done{background:#28a745 !important}
 .btn-block.active{outline:3px solid #ff9800}
+.btn-block.dup{background:#ffcc00 !important;color:#000 !important;border:2px solid #ff8800}
+.dup-warn{background:#fff3cd;border:2px solid #ffcc00;border-radius:8px;padding:10px;margin-top:10px;color:#856404;font-weight:bold;display:none}
 </style>
 </head>
 <body>
@@ -136,12 +142,13 @@ tr.block-2 td:nth-child(n+6){background:#fffaf0}
 </table>
 </div>
 <div class="tip">
-<b>CARA PAKAI BLOCK 10 - BARU:</b><br>
-- Tiap <b>10 baris = 1 BLOCK</b>. Ada garis biru tebal tiap 10 baris, jadi keliatan jelas<br>
-- Block 1 = Item 10-100, Block 2 = Item 110-200, Block 3 = Item 210-300, dst<br>
-- Paste dari Excel boleh banyak sekaligus, nanti otomatis kebagi per block<br>
-- Copy ke SAP <b>wajib per-block</b>, jangan langsung 100 baris
+<b>CARA PAKAI BLOCK 10 + DOUBLE:</b><br>
+- Tiap <b>10 baris = 1 BLOCK</b>. Ada garis biru tebal tiap 10 baris<br>
+- Kalau ada <b>Material yang sama 2x</b>, barisnya langsung jadi <b>KUNING</b> + tombol block-nya jadi <b>KUNING ⚠️ ADA DOUBLE</b><br>
+- Jangan copy dulu kalau masih kuning, benerin dulu yang double-nya / hapus salah satu
 </div>
+
+<div id="dupWarn" class="dup-warn"></div>
 
 <div class="block-box">
 <h4>📦 COPY PER BLOCK 10 BARIS BUAT SAP</h4>
@@ -164,6 +171,39 @@ function getDel(){
 }
 function cekIsiTracking(el){
   if(el.value.trim()!==''){ el.classList.add('filled'); } else { el.classList.remove('filled'); }
+}
+// CEK DOUBLE MATERIAL - BARU
+function checkDup(){
+  var rows=document.querySelectorAll('#prTable tr');
+  var map={};
+  var dups={};
+  for(var i=1;i<rows.length;i++){
+    var inp=rows[i].querySelectorAll('input');
+    var mat=inp[4] ? inp[4].value.trim().toUpperCase() : '';
+    if(mat==='') continue;
+    if(map[mat]){ dups[mat]=true; }
+    else map[mat]=true;
+  }
+  var dupList=[];
+  for(var i2=1;i2<rows.length;i2++){
+    var inp2=rows[i2].querySelectorAll('input');
+    var mat2=inp2[4] ? inp2[4].value.trim().toUpperCase() : '';
+    if(mat2 && dups[mat2]){
+      rows[i2].classList.add('dup');
+      if(dupList.indexOf(mat2)===-1) dupList.push(mat2);
+    } else {
+      rows[i2].classList.remove('dup');
+    }
+  }
+  var warn=document.getElementById('dupWarn');
+  if(dupList.length>0){
+    warn.style.display='block';
+    warn.innerHTML='⚠️ ADA MATERIAL DOUBLE ('+dupList.length+' jenis): '+dupList.join(', ')+' — Baris kuning itu yang double. Hapus / ganti salah satu dulu sebelum copy ke SAP!';
+  } else {
+    warn.style.display='none';
+    warn.innerHTML='';
+  }
+  return dups;
 }
 function isi(el){
   var tr=el.parentNode.parentNode;
@@ -208,6 +248,7 @@ function addRows(n){
     if(track){ track.setAttribute('oninput','cekIsiTracking(this)'); track.classList.remove('filled'); }
     clone.classList.remove('selected');
     clone.classList.remove('copied');
+    clone.classList.remove('dup');
     table.appendChild(clone);
   }
   updateJml();
@@ -216,6 +257,7 @@ function updateJml(){
   var rows=document.getElementById('prTable').querySelectorAll('tr').length-1;
   document.getElementById('jml').innerText='Total baris: '+rows+' = '+Math.ceil(rows/10)+' Block @ 10 baris';
   markBlocks();
+  checkDup();
   renderBlocks();
 }
 function markBlocks(){
@@ -245,8 +287,7 @@ function selectRange(a,b){
 function copySelected(){
   var sel=document.querySelectorAll('#prTable tr.selected');
   if(sel.length>10){
-    alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja. Sisanya copy di block berikutnya.');
-    // potong jadi 10 pertama
+    alert('Maksimal 10 baris per copy bro! Yang ke-copy cuma 10 pertama aja.');
     var lines=[];
     var copiedRows=[];
     for(var i=0;i<10;i++){
@@ -277,11 +318,16 @@ function copySelected(){
   });
   return true;
 }
-// COPY PER BLOCK - BARU
 function copyBlock(blockIdx){
   var rows=document.querySelectorAll('#prTable tr');
   var start = 1 + blockIdx*10;
   var end = Math.min(start+9, rows.length-1);
+  // Cek dulu kalau di block ini ada double, kasih peringatan tapi tetep boleh copy kalau lu yakin
+  var hasDup=false;
+  for(var d=start;d<=end;d++){ if(rows[d].classList.contains('dup')) hasDup=true; }
+  if(hasDup){
+    if(!confirm('⚠️ BLOCK '+(blockIdx+1)+' ADA MATERIAL DOUBLE (KUNING) !\n\nTetep copy juga? Kalau double, di SAP bisa error / kehitung 2x.\n\nPencet OK kalau mau tetep copy, Cancel kalau mau benerin dulu.')) return;
+  }
   var lines=[];
   var copiedRows=[];
   for(var i=start;i<=end;i++){
@@ -294,13 +340,10 @@ function copyBlock(blockIdx){
     var itemAkhir = rows[start+lines.length-1].querySelectorAll('input')[1].value;
     document.getElementById('msg').innerText='✅ BLOCK '+(blockIdx+1)+' berhasil copy '+lines.length+' baris (Item '+itemAwal+' - '+itemAkhir+') ! Paste di SAP sekarang.';
     copiedRows.forEach(function(tr){ tr.classList.add('copied'); });
-    // tandai block ini udah ke-copy
     var btn=document.getElementById('btn-block-'+blockIdx);
     if(btn) btn.classList.add('done');
-    // highlight block yang aktif
     document.querySelectorAll('.btn-block').forEach(function(b){b.classList.remove('active');});
     if(btn) btn.classList.add('active');
-    // auto scroll ke block berikutnya
     var nextBtn=document.getElementById('btn-block-'+(blockIdx+1));
     if(nextBtn) nextBtn.scrollIntoView({behavior:'smooth',block:'center'});
   });
@@ -323,14 +366,17 @@ function renderBlocks(){
     var e=Math.min(s+9, rows.length-1);
     var itemAwal=rows[s].querySelectorAll('input')[1].value;
     var itemAkhir=rows[Math.min(s+9, rows.length-1)].querySelectorAll('input')[1].value;
-    var cnt=0, allCopied=true;
+    var cnt=0, allCopied=true, hasDup=false;
     for(var k=s;k<=e;k++){
       var ii=rows[k].querySelectorAll('input');
       if(ii[4] && ii[4].value.trim()!==''){ cnt++; if(!rows[k].classList.contains('copied')) allCopied=false; }
+      if(rows[k].classList.contains('dup')) hasDup=true;
     }
     if(cnt===0) continue;
-    var cls=allCopied ? 'btn-block done' : 'btn-block';
-    var label=allCopied ? '✅ SUDAH COPY' : '📋 COPY';
+    var cls='btn-block';
+    var label='📋 COPY';
+    if(hasDup){ cls+=' dup'; label='⚠️ ADA DOUBLE -'; }
+    else if(allCopied){ cls+=' done'; label='✅ SUDAH COPY'; }
     html+='<button id="btn-block-'+b+'" class="'+cls+'" onclick="copyBlock('+b+')">'+label+' BLOCK '+(b+1)+' - '+cnt+' baris - Item '+itemAwal+' s/d '+itemAkhir+'</button>';
   }
   document.getElementById('blocks').innerHTML=html;
@@ -374,6 +420,10 @@ function handlePaste(e){
 document.addEventListener('DOMContentLoaded', function(){
   var table=document.getElementById('prTable');
   table.addEventListener('paste', handlePaste);
+  // Cek double juga pas ngetik manual
+  table.addEventListener('input', function(e){
+    if(e.target.classList.contains('mat')){ checkDup(); renderBlocks(); }
+  });
   table.addEventListener('mousedown', function(e){
     var td=e.target.closest('td');
     if(!td || td.cellIndex!==5) return;
