@@ -77,6 +77,10 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 .hidden{display:none !important}
 .catatan-box{margin:10px 0;padding:10px;background:#f2f2f2;border-radius:8px}
 .catatan-box textarea{width:100%;font-size:14px;font-weight:bold;border:1px solid #ccc;border-radius:6px;padding:8px;box-sizing:border-box;background:#fff;margin-top:6px;resize:vertical}
+.hitung-box{margin:10px 0;padding:10px;background:#eef4ff;border:2px solid #003399;border-radius:8px}
+.hitung-box textarea{width:100%;font-size:14px;border:1px solid #ccc;border-radius:6px;padding:8px;box-sizing:border-box;background:#fff;margin-top:6px;resize:vertical}
+.hitung-result{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hitung-result span{background:#fff;border:1px solid #003399;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:bold;color:#003399}
 </style>
 </head>
 <body>
@@ -112,8 +116,20 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
   <div class="menu-body"><div id="blocksPR"></div></div>
 </div>
 <div class="catatan-box">
-  <b style="font-size:13px">✏️ CATATAN PR:</b><br>
-  <textarea id="catatanPR" placeholder="Ketik di sini... enter bisa ke bawah, otomatis jadi HURUF BESAR" oninput="this.value=this.value.toUpperCase()" rows="4"></textarea>
+  <b style="font-size:13px">✏️ CATATAN PR: <span id="countCatatanPR" style="color:#003399">0 karakter</span></b><br>
+  <textarea id="catatanPR" placeholder="Ketik di sini... enter bisa ke bawah, otomatis jadi HURUF BESAR" oninput="this.value=this.value.toUpperCase();updateCountCatatanPR()" rows="4"></textarea>
+</div>
+<div class="hitung-box">
+  <b style="font-size:13px">🔢 HITUNG JUMLAH KARAKTER</b><br>
+  <span style="font-size:12px;color:#555">Paste / ketik teks apapun di sini, langsung kehitung.</span>
+  <textarea id="hitungKarakterBox" placeholder="Paste teks di sini buat dihitung..." oninput="updateHitungKarakter()" rows="4"></textarea>
+  <div class="hitung-result">
+    <span>📝 Karakter: <b id="hkTotal">0</b></span>
+    <span>✂️ Tanpa Spasi: <b id="hkNoSpace">0</b></span>
+    <span>🔤 Kata: <b id="hkKata">0</b></span>
+    <span>↩️ Baris: <b id="hkBaris">0</b></span>
+  </div>
+  <button onclick="clearHitungKarakter()" style="background:#888;margin-top:8px">🗑️ KOSONGIN</button>
 </div>
 <p id="jmlPR" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
@@ -153,6 +169,9 @@ function setMode(m){
 function toggleMenu(id){ var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
 function doCopy(text, okMsg){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ document.getElementById('msg').innerText=okMsg; }).catch(function(){ fallbackCopy(text, okMsg); }); } else { fallbackCopy(text, okMsg); } }
 function fallbackCopy(text, okMsg){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); document.getElementById('msg').innerText=okMsg; }catch(e){ alert('Copy gagal bro'); } document.body.removeChild(ta); }
+function updateCountCatatanPR(){ var v=document.getElementById('catatanPR').value; document.getElementById('countCatatanPR').innerText=v.length+' karakter'; }
+function updateHitungKarakter(){ var v=document.getElementById('hitungKarakterBox').value; document.getElementById('hkTotal').innerText=v.length; document.getElementById('hkNoSpace').innerText=v.replace(/\s/g,'').length; var kata=v.trim()==='' ? 0 : v.trim().split(/\s+/).length; document.getElementById('hkKata').innerText=kata; var baris=v==='' ? 0 : v.split('\n').length; document.getElementById('hkBaris').innerText=baris; }
+function clearHitungKarakter(){ document.getElementById('hitungKarakterBox').value=''; updateHitungKarakter(); }
 var isDraggingPR=false, startRowPR=null, lastRowPR=null, didDragPR=false;
 var lastTracking='';
 function getDelPR(){ var d=new Date(); d.setMonth(d.getMonth()+2); var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd; var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm; return dd+'.'+mm+'.'+d.getFullYear(); }
