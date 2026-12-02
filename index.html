@@ -12,14 +12,14 @@ h3{font-size:15px;margin:5px 0}
 .wrap{overflow:auto;border:1px solid #999;max-height:55vh}
 table{border-collapse:collapse;width:2100px;table-layout:fixed;font-size:12px}
 th{background:#f2f2f2;border:1px solid #999;padding:6px 3px;text-align:left;font-weight:normal;white-space:nowrap;position:sticky;top:0;z-index:10}
-td{border:1px solid #ccc;padding:0;height:28px}
+td{border:1px solid #ccc;padding:0;height:28px;position:relative}
 input,select{width:100%;height:28px;border:none;outline:none;padding:0 4px;font-size:12px;box-sizing:border-box;background:transparent;user-select:text;-webkit-user-select:text}
 input:focus,select:focus{background:#ffffcc}
 input.auto{background:#f9f9f9}
 input.mat,input.comp{background:#fff8c5;font-weight:bold}
 input.receipt{background:#e8f5e9;font-weight:bold}
 input.refitm{background:#fff8e1;font-weight:bold}
-input.tracking{background:#ffe6e6 !important}
+input.tracking{background:#ffe6e6 !important;cursor:pointer}
 input.tracking.filled{background:#e6ffe6 !important}
 select.batch{cursor:pointer;background:#fff8e1;font-weight:bold}
 select.sloc{cursor:pointer;background:#e3f2fd;font-weight:bold}
@@ -83,6 +83,12 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 .hitung-result span{background:#fff;border:1px solid #003399;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:bold;color:#003399}
 .split-box{margin:10px 0;padding:10px;background:#fff8e1;border:2px solid #ff9800;border-radius:8px}
 .split-box textarea{width:100%;font-size:14px;font-weight:bold;border:1px solid #ccc;border-radius:6px;padding:8px;box-sizing:border-box;background:#fff;margin-top:6px;resize:vertical}
+.track-dropdown{position:fixed;z-index:9999;background:#fff;border:2px solid #003399;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.25);width:220px;max-height:280px;overflow:hidden;display:none}
+.track-dropdown .track-search{width:100%;height:36px;border:none;border-bottom:1px solid #ddd;padding:0 10px;font-size:13px;font-weight:bold;box-sizing:border-box;background:#f2f2f2;outline:none}
+.track-dropdown .track-list{max-height:240px;overflow:auto}
+.track-dropdown .track-item{padding:9px 10px;font-size:13px;cursor:pointer;border-bottom:1px solid #eee}
+.track-dropdown .track-item:hover,.track-dropdown .track-item.active{background:#003399;color:#fff}
+.track-dropdown .track-empty{padding:10px;font-size:12px;color:#888;text-align:center}
 </style>
 </head>
 <body>
@@ -105,13 +111,13 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 <col style="width:55px"><col style="width:45px"><col style="width:50px"><col style="width:30px"><col style="width:30px"><col style="width:140px"><col style="width:180px"><col style="width:80px"><col style="width:60px"><col style="width:30px"><col style="width:100px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:50px"><col style="width:100px"><col style="width:60px"><col style="width:80px"><col style="width:80px"><col style="width:70px"><col style="width:80px"><col style="width:40px"><col style="width:60px">
 </colgroup>
 <tr>
-<th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
+<th>Hapus</th><th>Sta...</th><th>Item</th><th>A</th><th>I</th><th>Material</th><th>Short Text</th><th>Quantity</th><th>Unit</th><th>C</th><th>Delivery Date</th><th>Material Group</th><th>Plant</th><th>Stor. Loc.</th><th>PGr</th><th>Requisitioner</th><th>PO</th><th>PO Date</th><th>TrackingNo ▼</th><th>Vendor</th><th>Fixed Vendor</th><th>SPlt</th><th>POrg</th>
 </tr>
 </table>
 </div>
 <div class="tip">
-<b>BARU - AUTO PISAH:</b> Paste <b>70039847 2</b> langsung ke kolom Material, otomatis kepecah jadi Material=70039847, Quantity=2. Paste banyak baris sekaligus juga bisa!<br>
-<b>TrackingNo NGIKUT ATAS:</b> Tulis TrackingNo di atas sampai selesai -> isi Material baru -> TrackingNo langsung ikut full.
+<b>TRACKINGNO KAYAK EXCEL:</b> Klik kolom TrackingNo di tabel -> langsung muncul dropdown + search -> ketik ME1 / ME2 / UTY / ELC / BLD -> klik salah satu -> langsung ngikut ke bawah.<br>
+<b>AUTO PISAH:</b> Paste <b>70039847 2</b> langsung ke kolom Material, otomatis kepecah jadi Material=70039847, Quantity=2.
 </div>
 <div id="dupWarnPR" class="dup-warn"></div>
 <div class="menu menu-block open" id="menu-block-pr">
@@ -172,6 +178,10 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 </div>
 <p id="jmlIW" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
+<div id="trackDropdown" class="track-dropdown">
+  <input id="trackSearchInput" class="track-search" placeholder="🔍 Cari TrackingNo... ketik ME1 / UTY / ELC">
+  <div id="trackList" class="track-list"></div>
+</div>
 <div class="sticky-bar">
   <button class="orange" onclick="addRowsCurrent(10)">+ Tambah 10 Baris</button>
   <button class="orange" onclick="addRowsCurrent(100)">+ Tambah 100 Baris</button>
@@ -179,6 +189,59 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 </div>
 <p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
 <script>
+var TRACKING_CODES=['ME1-PRC','ME1-UHT','ME1-ESL','ME1-AUTO','ME2-CHO','ME2-ICE','ME2-PRE','ME2-PUD','ME2-SFG','ME2-YOG','ME2-TOOLS','ME2-AUTO','ME3-PRC','ME3-CRM','ME3-JUI','ME3-CHE','ME3-MYO','ME3-TPG','ME3-AUTO','UTY-BOI','UTY-WTP1','UTY-WTP2','UTY-WWTP','UTY-REF1','UTY-REF2','UTY-COMAIR','UTY-CTWR','UTY-HYDR1','UTY-HYDR2','UTY-CAL','BLD','BLD-WELD','ELC-HVAC','ELC-WLINE','ELC-PWR1','ELC-PWR2','ELC-UTEC','ELC-FIRE','ELC-LIFT','ELC-TOOLS'];
+var currentTrackingInput=null;
+function renderTrackList(filter){
+  var list=document.getElementById('trackList');
+  var f=(filter||'').toUpperCase();
+  var filtered=TRACKING_CODES.filter(function(c){ return c.indexOf(f)!==-1; });
+  if(filtered.length===0){ list.innerHTML='<div class="track-empty">Gak ketemu, coba kata lain</div>'; return; }
+  var html='';
+  for(var i=0;i<filtered.length;i++){ html+='<div class="track-item" onclick="pickTracking(\''+filtered[i]+'\')">'+filtered[i]+'</div>'; }
+  list.innerHTML=html;
+}
+function showTrackDropdown(input){
+  currentTrackingInput=input;
+  var dd=document.getElementById('trackDropdown');
+  var rect=input.getBoundingClientRect();
+  var left=rect.left;
+  if(left+220>window.innerWidth) left=window.innerWidth-230;
+  if(left<5) left=5;
+  dd.style.left=left+'px';
+  dd.style.top=(rect.bottom+2)+'px';
+  dd.style.display='block';
+  var search=document.getElementById('trackSearchInput');
+  search.value=input.value||'';
+  renderTrackList(search.value);
+  setTimeout(function(){ search.focus(); search.select(); }, 10);
+}
+function hideTrackDropdown(){ document.getElementById('trackDropdown').style.display='none'; currentTrackingInput=null; }
+function pickTracking(code){
+  if(!currentTrackingInput) return;
+  var input=currentTrackingInput;
+  hideTrackDropdown();
+  input.value=code;
+  cekIsiTracking(input);
+  applyTracking(input);
+  input.focus();
+}
+document.addEventListener('click', function(e){
+  var dd=document.getElementById('trackDropdown');
+  if(dd.style.display==='block' && !dd.contains(e.target) && !(currentTrackingInput && currentTrackingInput===e.target)){
+    hideTrackDropdown();
+  }
+});
+document.addEventListener('DOMContentLoaded', function(){
+  var s=document.getElementById('trackSearchInput');
+  s.addEventListener('input', function(){ renderTrackList(this.value); });
+  s.addEventListener('keydown', function(e){
+    if(e.key==='Enter'){
+      var first=document.querySelector('#trackList .track-item');
+      if(first){ pickTracking(first.innerText); }
+    }
+    if(e.key==='Escape'){ hideTrackDropdown(); }
+  });
+});
 var currentMode='PR';
 function setMode(m){
   currentMode=m;
@@ -197,7 +260,6 @@ function updateHitungKarakter(){ var v=document.getElementById('hitungKarakterBo
 function clearHitungKarakter(){ document.getElementById('hitungKarakterBox').value=''; updateHitungKarakter(); }
 function clearSplitBox(){ document.getElementById('splitBoxIW').value=''; document.getElementById('splitInfo').innerText=''; }
 function clearSplitBoxPR(){ document.getElementById('splitBoxPR').value=''; document.getElementById('splitInfoPR').innerText=''; }
-// === AUTO PISAH - PR ===
 function autoSplitPR(el){
   var v=el.value.trim();
   if(v.indexOf(' ') === -1 && v.indexOf('\t') === -1) return false;
@@ -292,12 +354,14 @@ var isDraggingPR=false, startRowPR=null, lastRowPR=null, didDragPR=false;
 var lastTracking='';
 function getDelPR(){ var d=new Date(); d.setMonth(d.getMonth()+2); var dd=String(d.getDate()); if(dd.length==1) dd='0'+dd; var mm=String(d.getMonth()+1); if(mm.length==1) mm='0'+mm; return dd+'.'+mm+'.'+d.getFullYear(); }
 function cekIsiTracking(el){
-  var v=el.value.trim();
+  var v=el.value.trim().toUpperCase();
+  el.value=v;
   if(v!==''){ el.classList.add('filled'); lastTracking=v; }
   else { el.classList.remove('filled'); }
 }
 function applyTracking(el){
-  var v=el.value.trim();
+  var v=el.value.trim().toUpperCase();
+  el.value=v;
   if(v==='') return;
   lastTracking=v;
   var rows=document.querySelectorAll('#prTable tr');
@@ -334,7 +398,7 @@ function makePRRow(itemNo){
   +'<td><input readonly></td><td><input value="'+itemNo+'" readonly></td><td><input readonly></td><td><input readonly></td>'
   +'<td><input class="mat" oninput="isiPR(this)" placeholder="Ketik / Paste Material"></td><td><input></td><td><input></td><td><input></td><td><input readonly></td>'
   +'<td><input class="deldate auto" readonly></td><td><input class="matgrp auto" readonly></td><td><input class="plant auto" readonly></td><td><input class="storloc auto" readonly></td><td><input readonly></td>'
-  +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" oninput="cekIsiTracking(this)" onchange="applyTracking(this)" onblur="applyTracking(this)" placeholder="Isi TrackingNo"></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
+  +'<td><input class="req auto" readonly></td><td><input readonly></td><td><input readonly></td><td><input class="tracking" onclick="showTrackDropdown(this)" onfocus="showTrackDropdown(this)" oninput="cekIsiTracking(this)" onchange="applyTracking(this)" onblur="applyTracking(this)" placeholder="Klik ▼ Pilih" readonly></td><td><input readonly></td><td><input readonly></td><td><input readonly></td><td><input class="porg auto" readonly></td>';
   return tr;
 }
 function addRowsPR(n){ var table=document.getElementById('prTable'); var cur=table.querySelectorAll('tr').length-1; for(var k=0;k<n;k++){ table.appendChild(makePRRow(String((cur+k+1)*10))); } updateJmlPR(); }
