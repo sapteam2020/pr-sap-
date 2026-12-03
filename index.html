@@ -160,7 +160,6 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
 <tr><th>Hapus</th><th>Item...</th><th>Component</th><th>Description</th><th>Reqmt Qty</th><th>UM</th><th>IC</th><th>S...</th><th>SLoc ▼</th><th>Plnt</th><th>Act.</th><th>Batch ▼</th><th>Proc Category</th><th>Ref.Itm</th><th>Receipt</th></tr>
 </table>
 </div>
-<div class="tip"><b>IW32 BEBAS DOUBLE:</b> Material yang sama boleh diambil berkali-kali, gak ada peringatan double lagi. 1 BLOCK = 20 BARIS. Paste <b>70039847 2</b> langsung ke Component, otomatis kepecah jadi Component + Qty.<br><b>ATURAN OTOMATIS:</b> SLoc ZZZZ -> Batch Z-SCRAP | SLoc SP01 / CH01 -> Batch Z-NEW</div>
 <div class="menu menu-block open" id="menu-block-iw"><div class="menu-head" onclick="toggleMenu('menu-block-iw')"><span>📦 COPY PER BLOCK 20 BARIS BUAT SAP</span><span class="arrow">▼</span></div><div class="menu-body"><div id="blocksIW"></div></div></div>
 <div class="menu menu-batch" id="menu-batch"><div class="menu-head" onclick="toggleMenu('menu-batch')"><span>⚡ SET BATCH</span><span class="arrow">▼</span></div><div class="menu-body"><button class="btn-batch" onclick="setAllBatch('Z-NEW')">SET SEMUA JADI Z-NEW</button><button class="btn-batch" onclick="setAllBatch('Z-SCRAP')">SET SEMUA JADI Z-SCRAP</button><button class="btn-batch" style="background:#888" onclick="setAllBatch('')">SET SEMUA JADI KOSONG (BLANK)</button></div></div>
 <div class="menu menu-sloc" id="menu-sloc"><div class="menu-head" onclick="toggleMenu('menu-sloc')"><span>📍 SET SLOC (BATCH OTOMATIS NGIKUT)</span><span class="arrow">▼</span></div><div class="menu-body"><button class="btn-sloc" onclick="setAllSLoc('SP01')">SP01 -> BATCH JADI Z-NEW</button><button class="btn-sloc" onclick="setAllSLoc('ZZZZ')">ZZZZ -> BATCH JADI Z-SCRAP</button><button class="btn-sloc" onclick="setAllSLoc('CH01')">CH01 -> BATCH JADI Z-NEW</button></div></div>
@@ -460,7 +459,7 @@ function handlePastePR(e){
 var lastReceipt='', lastBatch='Z-NEW', lastSLoc='SP01';
 function FIW(tr){ return tr.querySelectorAll('input,select'); }
 function batchDariSLoc(s){ if(s==='ZZZZ') return 'Z-SCRAP'; return 'Z-NEW'; }
-function checkDupIW(){ /* DIMATIIN - IW32 BOLEH DOUBLE, SERING AMBIL MATERIAL YANG SAMA */ return; }
+function checkDupIW(){ return; }
 function isiReceipt(el){ var v=el.value.toUpperCase(); el.value=v; if(v.trim()==='') return; lastReceipt=v; document.getElementById('receiptAll').value=v; var tr=el.closest('tr'); var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[13]) FIW(rs[i])[13].value=v; } tr.classList.remove('copied'); }
 function isiBatch(el){ var v=el.value; lastBatch=v; var tr=el.closest('tr'); var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[10]) FIW(rs[i])[10].value=v; } tr.classList.remove('copied'); }
 function isiSLoc(el){ var v=el.value; lastSLoc=v; var ab=batchDariSLoc(v); lastBatch=ab; var tr=el.closest('tr'); if(FIW(tr)[10]) FIW(tr)[10].value=ab; var rs=document.querySelectorAll('#iwTable tr'); for(var i=tr.rowIndex+1;i<rs.length;i++){ if(FIW(rs[i])[7]) FIW(rs[i])[7].value=v; if(FIW(rs[i])[10]) FIW(rs[i])[10].value=ab; } tr.classList.remove('copied'); }
