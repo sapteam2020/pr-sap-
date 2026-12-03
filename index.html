@@ -124,6 +124,16 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
   <div class="menu-head" onclick="toggleMenu('menu-block-pr')"><span>📦 COPY PER BLOCK 10 BARIS BUAT SAP</span><span class="arrow">▼</span></div>
   <div class="menu-body"><div id="blocksPR"></div></div>
 </div>
+<div class="split-box">
+  <b style="font-size:13px">✂️ PISAH MATERIAL + QTY - PR (AUTO - GAK PERLU KLIK)</b><br>
+  <span style="font-size:12px;color:#555">Paste di sini langsung auto keisi ke tabel. Format: <b>70039847 2</b> - kiri spasi = Material, kanan spasi = Quantity.</span>
+  <textarea id="splitBoxPR" placeholder="Paste di sini contoh:&#10;70039847 2&#10;70039853 2&#10;70039858 2&#10;70039857 3&#10;70039856 4&#10;70039855 1" rows="6"></textarea>
+  <div style="display:flex;gap:6px">
+    <button onclick="pisahMaterialQtyPR()" style="background:#ff9800;flex:2">✂️ PISAH & ISI KE TABEL PR</button>
+    <button onclick="clearSplitBoxPR()" style="background:#888;flex:1">🗑️ KOSONGIN</button>
+  </div>
+  <p id="splitInfoPR" style="font-size:12px;color:#555;margin:6px 0 0"></p>
+</div>
 <div class="catatan-box">
   <b style="font-size:13px">✏️ CATATAN PR: <span id="countCatatanPR" style="color:#003399">0 karakter</span></b><br>
   <textarea id="catatanPR" placeholder="Ketik di sini... enter bisa ke bawah, otomatis jadi HURUF BESAR" oninput="this.value=this.value.toUpperCase();updateCountCatatanPR()" rows="4"></textarea>
@@ -139,16 +149,6 @@ td.item-col input{user-select:none !important;-webkit-user-select:none !importan
     <span>↩️ Baris: <b id="hkBaris">0</b></span>
   </div>
   <button onclick="clearHitungKarakter()" style="background:#888;margin-top:8px">🗑️ KOSONGIN</button>
-</div>
-<div class="split-box">
-  <b style="font-size:13px">✂️ PISAH MATERIAL + QTY - PR (AUTO - GAK PERLU KLIK)</b><br>
-  <span style="font-size:12px;color:#555">Paste di sini langsung auto keisi ke tabel. Format: <b>70039847 2</b> - kiri spasi = Material, kanan spasi = Quantity.</span>
-  <textarea id="splitBoxPR" placeholder="Paste di sini contoh:&#10;70039847 2&#10;70039853 2&#10;70039858 2&#10;70039857 3&#10;70039856 4&#10;70039855 1" rows="6"></textarea>
-  <div style="display:flex;gap:6px">
-    <button onclick="pisahMaterialQtyPR()" style="background:#ff9800;flex:2">✂️ PISAH & ISI KE TABEL PR</button>
-    <button onclick="clearSplitBoxPR()" style="background:#888;flex:1">🗑️ KOSONGIN</button>
-  </div>
-  <p id="splitInfoPR" style="font-size:12px;color:#555;margin:6px 0 0"></p>
 </div>
 <p id="jmlPR" style="text-align:center;font-size:12px;color:#666">Total baris: 0</p>
 </div>
